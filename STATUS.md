@@ -10,9 +10,10 @@
 - Skill draft and project files committed
 - README with installation per agent written
 - MIT license added
+- Install script discarded in favor of npx skills; README updated
 
 ## Blockers
 - None
 
 ## Next step
-- Install script with symlinks per agent
+- Test the npx skills installation from the branch or the local clone

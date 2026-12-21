@@ -38,6 +38,19 @@ The agent proposes each step and waits for your approval. When a step touches se
 
 ## Installation
 
+### With `npx skills` (recommended)
+
+[`skills`](https://github.com/vercel-labs/skills) is a multi-agent installer. It detects which agents you have (Claude Code, Codex, Gemini CLI, Cursor, OpenCode…) and installs the skill for them:
+
+```sh
+npx skills add pauiglesias/project-cycle-skill        # in the current project
+npx skills add pauiglesias/project-cycle-skill -g     # for your user, in every project
+```
+
+Use `-a <agent>` to target specific agents (for example `-a claude-code -a codex`). Update with `npx skills update` and remove with `npx skills remove`.
+
+### Manually
+
 Clone the repository and link the skill folder into your agent's skills directory. A symlink keeps it updated with `git pull`.
 
 ```sh
@@ -63,7 +76,11 @@ mkdir -p ~/.agents/skills
 ln -s "$PWD/skills/project-cycle" ~/.agents/skills/project-cycle
 ```
 
-Do not link the skill into both `~/.gemini/skills/` and `~/.agents/skills/`: Gemini CLI would find it twice. Paths change between agent versions, so check that the skill is found: `/skills` in Claude Code and Codex, `/skills list` in Gemini CLI.
+Do not link the skill into both `~/.gemini/skills/` and `~/.agents/skills/`: Gemini CLI would find it twice.
+
+### Check
+
+Paths change between agent versions, so check that the skill is found: `/skills` in Claude Code and Codex, `/skills list` in Gemini CLI.
 
 ## Setting up a project
 
