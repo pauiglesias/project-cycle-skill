@@ -45,6 +45,7 @@ The agent proposes each step and waits for your approval. When a step touches se
 ```sh
 npx skills add pauiglesias/project-cycle-skill        # in the current project
 npx skills add pauiglesias/project-cycle-skill -g     # for your user, in every project
+npx skills add pauiglesias/project-cycle-skill@v1.0.0 # pin a released version
 ```
 
 Use `-a <agent>` to target specific agents (for example `-a claude-code -a codex`). Update with `npx skills update` and remove with `npx skills remove`.
