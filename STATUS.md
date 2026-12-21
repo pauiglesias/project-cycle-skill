@@ -7,11 +7,12 @@
 - **Updated:** 2026-12-21
 
 ## Now
-- Skill draft committed
-- Applying the skill to this repository (dogfooding)
+- Skill draft and project files committed
+- README with installation per agent written
+- MIT license added
 
 ## Blockers
 - None
 
 ## Next step
-- README with installation per agent
+- Install script with symlinks per agent

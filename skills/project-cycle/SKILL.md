@@ -1,6 +1,7 @@
 ---
 name: project-cycle
 description: Manage a project's version cycle and its four project files, STATUS.md (present), CHANGELOG.md (past), ROADMAP.md (future) and RELEASES.md (deploy log). Use when the user asks about project status or what comes next, wants to plan, postpone or discard work in the roadmap, start or bump a version, close a version, record a deploy to an environment, merge to main and tag, do a hotfix, bring the project files up to date, or set them up in a project.
+license: MIT
 metadata:
   version: 1.0.0
 ---

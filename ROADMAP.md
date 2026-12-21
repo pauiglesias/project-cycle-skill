@@ -11,6 +11,7 @@ Its mirror, with what was actually shipped, is [CHANGELOG.md](CHANGELOG.md).
 - Project files for this repository (dogfooding)
 - README with installation per agent (Claude, Codex, Gemini)
 - Install script with symlinks per agent
+- License file and SKILL.md `license` field
 - Review and real-project test
 
 ## [Unscheduled]
