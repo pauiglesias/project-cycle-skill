@@ -1,0 +1,44 @@
+<!--
+Recommended sections for the project's AGENTS.md (or CLAUDE.md).
+These rules must be always on, so they live in the project instructions, not in the skill.
+Replace the <placeholders> and drop what does not apply.
+-->
+
+## Language
+
+Write the project files (`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `RELEASES.md`) in <English>. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English.
+
+## Version files
+
+The project version lives in these places. Keep them all in sync when bumping:
+
+- `<path>` → `<field>`
+- `<path>` → `<field>`
+
+## Environments
+
+<!-- Optional. The environments manual deploys go to, as logged in RELEASES.md. -->
+- `staging`
+- `production`
+
+## Project files
+
+<!-- Optional. Omit to keep the files at the project root. -->
+`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` live in `<docs/project/>`.
+
+## Version cycle
+
+The version cycle, `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` are managed with the `project-cycle` skill.
+
+## Git rules
+
+- Never commit unless the user explicitly asks. Finishing a task is not permission. Do not suggest or ask about committing.
+- Stage files with explicit paths. Never use `git add .`, `git add -A` or unbounded globs.
+- Do not browse history (`log`, `blame`, `reflog`, `bisect`, old revisions) unless the user asks. Inspecting the current state (`status`, `diff`) is fine.
+- Do not push unless the user asks.
+- Do not add attribution trailers (`Co-Authored-By` or similar) unless the user asks.
+- Write commit messages short and concrete. Use several `-m` flags for multiple lines; never use heredocs or command substitution.
+<!-- Optional, for projects that live inside a larger repository: -->
+- Always run git as `git -C <project-dir> …`, never `cd … && git …`.
+- Append `-- .` to every read command (`status`, `diff`, `log`) to restrict it to the project directory.
+- Before committing, compare `git diff --cached --name-only` with `git diff --cached --name-only -- .`. If they differ, files outside the project are staged: abort and tell the user.

@@ -1,0 +1,28 @@
+# Sync
+
+The user asks to bring the project files up to date, for example "update the docs", "update the project files" or "sync status". You guide the update. You do not decide what happened: anything that cannot be read from the repository is asked.
+
+## Steps
+
+1. **Gather reality, read-only:**
+   - the current branch, following the project's git rules;
+   - the version in every version file;
+   - the latest tags;
+   - the top of each project file.
+2. **Compare it with each file** and list what is outdated or missing:
+   - **`STATUS.md`:** phase, branch, version, now, blockers, next step.
+   - **`CHANGELOG.md`:** a released version (a tag on `main`) without its block.
+   - **`ROADMAP.md`:** a shipped version not collapsed, a missing `shipped` line, an open branch whose version is not `in progress`.
+   - **`RELEASES.md`:** a deploy the user mentions that has no row. You cannot detect deploys; ask.
+3. **Present one item per file**, in this order: `RELEASES.md`, `CHANGELOG.md`, `ROADMAP.md`, `STATUS.md`. Each item shows its proposed change. Files that are up to date are named as such.
+4. **Ask how to proceed:** all at once, or one by one. In one by one, for each file the user can:
+   - **approve:** apply it;
+   - **edit:** adjust it and show it again;
+   - **skip:** leave it pending and mention it again in the next `status`.
+5. **Report** what was applied and what stays pending.
+
+## Rules
+
+- `CHANGELOG.md` and `ROADMAP.md` must stay mirrored. If the user approves one and skips the other, warn that the mirror is now incomplete.
+- `RELEASES.md` never changes the other files, and the other files never change it.
+- Never write past history you cannot confirm. Dates, deploys and what was shipped come from the repository or from the user.
