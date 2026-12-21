@@ -25,7 +25,7 @@ The present: a snapshot of where the project is right now. It is overwritten, no
 
 ## Fields
 
-- **Version:** the last released version (the top of `CHANGELOG.md`) and its date.
+- **Version:** the last released version (the top of `CHANGELOG.md`) and its date. Before the first release, write `0.0.0 (unreleased)`. This field never shows the version in development; that one is in **Target**.
 - **Phase:** one of these values, which map to the cycle in `cycle.md`:
 
   | Phase | Meaning |

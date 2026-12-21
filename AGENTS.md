@@ -1,0 +1,26 @@
+# AGENTS.md
+
+Instructions for agents working in this repository: the `project-cycle` skill, in `skills/project-cycle/`.
+
+## Language
+
+Write the project files (`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `RELEASES.md`) and the skill itself in English. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English.
+
+## Version files
+
+The project version lives in these places. Keep them all in sync when bumping:
+
+- `skills/project-cycle/SKILL.md` → frontmatter `metadata.version`
+
+## Version cycle
+
+The version cycle, `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` are managed with the `project-cycle` skill. Follow `skills/project-cycle/SKILL.md` even when the skill is not installed.
+
+## Git rules
+
+- Never commit unless the user explicitly asks. Finishing a task is not permission. Do not suggest or ask about committing.
+- Stage files with explicit paths. Never use `git add .`, `git add -A` or unbounded globs.
+- Do not browse history (`log`, `blame`, `reflog`, `bisect`, old revisions) unless the user asks. Inspecting the current state (`status`, `diff`) is fine.
+- Do not push unless the user asks.
+- Write commit messages short and concrete. Use several `-m` flags for multiple lines; never use heredocs or command substitution.
+- `main` stays at its initial commit until `1.0.0` is complete. Work happens in `1.0.0-initial-release`.
