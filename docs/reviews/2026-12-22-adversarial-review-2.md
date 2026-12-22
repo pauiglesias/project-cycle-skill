@@ -1,6 +1,8 @@
 # Adversarial review 2: the RELEASES.md spec
 
-Branch `1.0.0-initial-release` · 2026-12-22
+Branch `1.0.0-initial-release` · 2026-12-22 · **Status:** closed
+
+The final result is in "Closing", at the end. It replaces the "Resolution" of the first pass where they differ.
 
 **Subject:** [docs/specs/platform-releases-note.md](../specs/platform-releases-note.md)
 
@@ -126,7 +128,110 @@ The `deploy` mode means verification, and may lead to the phase `verified`. A pu
 
 ## Review findings
 
-**Review by:** pending (Codex).
+**Review by:** Codex, 2026-12-22.
+
+The spec and Claude's opinion were retrieved together, so the requested blind-review order was not followed. The assessment below checks the current spec against the skill and concrete event sequences.
+
+### Assessment of Claude's findings
+
+| Finding | Assessment | Reason |
+|---|---|---|
+| C1 | **Agree** | A local release without deployment or publication generates no operational event for the log. The removal of `none` is correct. The revised spec still contains a defective substitute: its test for a missing deploy is based on the absence of all rows for the version. One staging row, a failed deploy or an npm publication can conceal an unlogged production deploy. A missing row leaves the deployment history uncertain. See D2. |
+| C2 | **Agree** | A project with staging and production can verify a release in automated tests and defer both deployments; a staging-only deployment can also suffice for verification if the user confirms that it does. Step 5 currently implies that having environments requires deploying. Let the project's verification requirements and the user's confirmation determine which environments, if any, must receive the version before release. Update the definition of `verified` in `references/status.md:65` and the cycle in `README.md:38` as well. |
+| C3 | **Partly agree** | A known outstanding publication belongs in the handoff, even after the local release. However, a generic instruction to publish by pushing `main` and its tag assumes a distribution method and an intention the user may never have expressed. Record only pending publications the user actually intends, identifying the version and channel. For this repository, the user may decide to publish later or never publish a particular version. Keep those pending items until confirmed or abandoned, including across subsequent release resets. Permit the corresponding narrow update of stable-branch status after a publication is logged. See D3 for the branch ownership problem. |
+| C4 | **Agree** | The listed edits are necessary. Proposal 2 is incomplete even after adding them. See the additional affected text below. Instructions whose subject really is deployment, such as the definition of the optional Environments configuration, should retain that meaning. |
+| C5 | **Agree** | `repository` is a portable channel for direct repository distribution. The revised value resolves the distinction for a single distribution repository. If the project publishes to multiple independent repositories, identify the destination in Note or agree a more specific channel name with the user. An actual distribution of release assets may still legitimately use an explicitly named platform channel (D5). |
+| C6 | **Agree** | Add publication to the description, mode trigger and README usage. A completed publication is an operational event and cannot establish that the current version branch has passed verification. The existing deploy mode also conflates log entry and test confirmation: a user can confirm tests without a deploy. Give the same mode two independent actions, recording a confirmed event and verifying the current cycle when explicitly confirmed. A late deploy, publication or its failure alone must never change the phase of a different or completed cycle. |
+| C7 | **Partly agree** | The later timestamp is correct if both the stable branch and tag are necessary parts of the project's distribution. That prerequisite is project-specific. If customers install only a published tag, the tag's availability can be sufficient; prereleases never reach the stable branch at all. For a repository distributed through both default-branch and pinned installs, use the time both advertised entry points are available, with the tag as Ref. Do not infer this timestamp from local tag dates or a push attempt. See D4. |
+
+### Additional findings
+
+#### D1. A failed publication has no defined meaning in the proposed log
+
+- **Severity:** important
+- **File and line:** `docs/specs/platform-releases-note.md:44-46,54-56,100,120-123`; `skills/project-cycle/references/releases.md:23,29-30`; `references/status.md:132,138`.
+- **Scenario:** v1.2.0 has been tagged locally. The user attempts an npm publication, the registry rejects it at 18:20 and the package remains unavailable. A retry succeeds at 18:45. Proposal 2 makes every publication a row and promises parity with deploys, whose failures are already logged. Proposal 5 defines publication by availability, which excludes the first attempt. Applying the same rule as deploys could create a row at 18:20 that appears to record availability. Omitting it loses the operational failure if that was intended to be part of the log. A similar ambiguity exists if a publish command times out and the user cannot tell whether the registry accepted it.
+- **Correction:** Define the file as a log of deployment and publication events with known outcomes. Keep completed failures and partial outcomes, with an explicit outcome in Note, as for deploys. A successful retry is another row. Only a confirmed successful or partially available outcome can establish availability. Ask about an unknown outcome before logging it, and never write a row for an action merely planned or cancelled. When reporting the current state of a target, distinguish its latest recorded attempt from its latest confirmed successful event. This preserves the five columns and the existing deploy-failure semantics.
+
+#### D2. The release-time reconciliation can miss relevant events and takes place too late
+
+- **Severity:** important
+- **File and line:** `docs/specs/platform-releases-note.md:37-46,114-116,143`; `skills/project-cycle/references/cycle.md:57-59,64-79`.
+- **Scenario:** v1.2.0 has an accurately logged staging deployment. A production deployment also happened, but nobody logged its failure and subsequent rollback. The spec explicitly forbids asking once any row exists for v1.2.0, so the two events remain missing. Even with an empty log, asking after tagging can reveal a failure which invalidates the verification that permitted the merge and tag. Step 5 requires returning to `closed` for that failure, whereas the branch is already historical by then. Rows appended after the tag are also excluded from the supposedly final tagged documents, even though the events preceded the release.
+- **Correction:** Ask a single reconciliation question before finalizing the release in projects with environments: whether any completed deploys, failures or rollbacks relevant to this cycle remain unlogged. Show known rows so the question is specific. If an event invalidates verification, follow the existing reopen/verify path before merging or tagging. With no deploy, or with all events already logged, write nothing. Facts discovered after release can still be logged as late events without reopening a historical cycle. Change acceptance criterion 2 to cover staging-only, mixed deploy/publication rows and missed failures.
+
+#### D3. Post-release records can disappear into a different version branch
+
+- **Severity:** important
+- **File and line:** `skills/project-cycle/references/cycle.md:78-79,104-110`; `references/status.md:99-108,110-128`; `references/git.md:49-55`; `references/sync.md:21,27`; `docs/specs/platform-releases-note.md:116,122`.
+- **Scenario:** The user releases v1.2.0 locally, starts v1.3.0 and then publishes v1.2.0 to npm from its tag. The current rule sends documentation-only changes to the active branch while a cycle is open. If the publication row lives only in v1.3.0 and that attempt is subsequently discarded, stable-branch status and future cycles lack the publication record indefinitely. Alternatively, writing it on the stable branch and following C3 cannot clear its outstanding publication item under the current absolute rule that stable-branch status changes only at init and release. A second release reset could erase the outstanding task as well. A published prerelease from an abandoned attempt poses a related problem for pre-release records.
+- **Correction:** Define where an event belongs. Keep pre-release events of an open cycle in its version branch. On discard, propose carrying its real event rows into the stable log so they remain part of the project's operational history. Put operational events for already released versions in the stable branch's log, even if another cycle is open, with normal approval and git rules for accessing that branch. Keep any explicitly pending post-release publication in stable-branch status, allow a narrowly scoped status update when it is logged or abandoned, and preserve unresolved items across resets. Merge the log's rows into later releases under the existing union rule. Make separate proposals for the row and any status edit. If a row is skipped, leave the corresponding logging task pending. A branch-local status report should identify when stable-branch operational information is needed.
+
+#### D4. Repository pushes and tags are not universal evidence of publication
+
+- **Severity:** important
+- **File and line:** `docs/specs/platform-releases-note.md:58-68,120-125,147`; `skills/project-cycle/references/versioning.md:22-27`; `references/releases.md:20-22,36,41`; `references/cycle.md:9,60`.
+- **Scenario:** The user explicitly publishes v1.3.0-rc.1 from the version branch as supported by `versioning.md`. The tag is available remotely, while the stable branch still contains v1.2.0. The proposed stable-branch push requirement makes this legitimate repository publication impossible to log. In this repository, a version can also be installed from the development branch before a stable release, so a remote push alone cannot mean a stable publication occurred. An npm package may be built from a confirmed commit before the final tag exists; blindly using that later tag would misidentify what was distributed. A project using the four files without git has neither kind of ref.
+- **Correction:** Log the confirmed availability of the intended version through its actual distribution entry point, at the confirmed event time. For a normal repository release distributed via both branch and tag, apply C7's later-time rule; for a tag-only or prerelease distribution, use the published tag. A remote development branch, a local tag or a successful push by itself is insufficient evidence of an intended publication. Use the actual source tag or commit for Ref, and use a user-confirmed immutable artifact identifier in a project without git when one exists. If the source is unknown, record that uncertainty rather than fabricating a tag. Obtain the version from the distributed artifact or its source, never assume it equals the version files in the current checkout.
+
+#### D5. The platform asset exception loses a real distribution channel
+
+- **Severity:** important
+- **File and line:** `docs/specs/platform-releases-note.md:22-23,54-56,103-105,123,147`.
+- **Scenario:** A project publishes its source on npm and distributes a standalone installer through its website. Later it uploads the same installer as assets on a GitHub Release, offering another download channel. The proposed exception requires the platform to be the *only* place where the files are distributed. A literal reading excludes this new distribution event because the installer was already available on the website. It also leaves an agent without a clear value for Environment for this event.
+- **Correction:** Use availability per distribution channel. An announcement page generates no row. Publishing usable assets through a platform distribution channel generates a row when the assets become available, even if npm or a repository already distributes the version. Choose a lower-case channel that describes the actual distribution, for example `github-release-assets`, and use the Note if specificity is needed. The criterion for omitting a redundant page should apply to announcement-only pages, not to independent file distribution.
+
+#### D6. The release/publication boundary needs to apply to every remote action
+
+- **Severity:** important
+- **File and line:** `docs/specs/platform-releases-note.md:72-80,88,148-149`; `skills/project-cycle/SKILL.md:3,33,62-74`; `references/cycle.md:57,72-79`; `references/status.md:65`; `references/versioning.md:21`.
+- **Scenario:** A user says "release 1.2.0". The agent knows that the project distributes through npm, or that its skill is installable from a repository. The proposed independence note prohibits implicit platform Release creation, but the phrase "what the release will publish" in step 5 and the new repository publication rule could still be read as authorizing a registry publication or remote push as the final release step. The existing git rules prohibit an unrequested push, but no equivalent explicit restriction exists for other distribution channels. In another session, "log my npm publication" could be mistaken for a request to execute it.
+- **Correction:** Define the cycle's release as local finalization, merge and tag. Any push, registry or marketplace publication, or platform Release is a distinct external operation requiring an explicit user request and the project's instructions. Logging records confirmed past events and never executes distribution. Use "release" or "tag" in the verification and phase definitions where "publish" currently appears, and clarify in versioning that 1.0.0 declares stability while public availability may follow later. Extend the acceptance test to assert that release and logging invoke no distribution operation; an explicit request to publish may be handled separately from the cycle.
+
+#### D7. "Manual" makes automated publication ambiguous
+
+- **Severity:** minor (design)
+- **File and line:** `docs/specs/platform-releases-note.md:13,100-101,122`; `skills/project-cycle/references/releases.md:3,30`; `README.md:18`.
+- **Scenario:** The user pushes the v1.2.0 tag explicitly and their configured pipeline publishes a package to npm. Later the user reports that npm accepted the package. The definition of publication includes its availability, but "every manual deploy or publication" can be read to exclude a registry publication performed by automation.
+- **Correction:** Specify that user-confirmed operational events may be logged whether executed manually or by automation. The skill need not discover events automatically or monitor pipelines. Asking for an extra automation-specific workflow would add work with no benefit to recording this fact.
+
+### Additional affected text (C4, D1-D7)
+
+In addition to Claude's inventory and the proposals already listed in the spec, review these locations when implementing the agreed rules. Line numbers refer to the current files.
+
+| Place | Required alignment |
+|---|---|
+| `SKILL.md:3,33,62-63` | Add publication triggers, confirmed facts and the logging path. Make the release mode read `references/releases.md` before reconciling missing rows (the current router omits it). |
+| `references/releases.md:21-23,27,32,36,41-43` | Channel, actual source, outcome, late-event ordering, independent status proposal and the distinction between logging and verification. |
+| `references/cycle.md:15,48,54-60,64-79,110` | Optional verification without a deploy, reconciliation order, pending post-release actions, preserving discarded-attempt records and stable-branch ownership. |
+| `references/status.md:65,99-110,121-125,132-141` | Meaning of verification, carrying pending publications on stable and distinguishing attempts from availability. |
+| `references/sync.md:16,21,27-28` | Missing publications, deferred items, stable-branch ownership and confirmed outcomes; keep log edits and status edits independently approved. |
+| `references/init.md:20,66` | Ask about deployment and intended publication channels when relevant; seed historical rows only from confirmed data. Do not require an Environments section for publication channels. |
+| `references/versioning.md:21-27` | Keep prerelease publication valid without a stable-branch push and distinguish declared stability from public availability. |
+| `references/git.md:55,62-65` | Keep existing row-union and no-unrequested-push rules; point to stable-branch ownership for released-version events. |
+| `assets/agents-snippet.md:33-34` and `README.md:109` | Clarify that Environments configures deploy targets and that publication channels can be logged separately without this section. |
+| `README.md:18,38-43,122-123` | Explicitly support publications, verification without a required deployment, and the separate local-release and publication actions. |
+
+### Acceptance checks
+
+Replace the missing-row test with the reconciliation rule in D2. The existing criterion requiring exactly one independence note in each of two files is a straightforward text check. The operational behaviour needs scenario-based acceptance checks as well:
+
+| Input and starting state | Expected result |
+|---|---|
+| Project with environments, tests confirmed working and no deployment | Can verify and release; reconciliation asks about unlogged deploys; no event row is written. |
+| Staging-only deployment, confirmed sufficient for this release | Can verify and release; one staging row, with the actual deployed commit; no fabricated production row. |
+| Existing staging row; production failure and rollback omitted | Ask before tagging, propose both missing events and re-evaluate verification if necessary. |
+| Local tag exists; user reports an npm publication failed, then succeeded | Log known outcomes with separate times and refs; no claim of availability for the failure, no new phase change. |
+| Default-branch push succeeded, tag push has not happened, both are intended distribution entry points | Do not log completion yet. When both are confirmed available, log one repository row using the later event time. |
+| A repository prerelease published under its own tag | Log the confirmed prerelease publication without requiring a stable-branch push. |
+| Announcement page created; later a standalone installer is distributed through platform assets | No row for the announcement; a publication row for the asset channel. |
+| Older stable version published while a new version branch is open | Log on stable; the new branch's phase stays as it was; a discarded development attempt cannot lose the record. |
+| Published prerelease from an abandoned version attempt | Preserve the real distribution row in the stable log when discarding the attempt. |
+| User requests release, or asks to log a past publication | No remote distribution action is executed. A local tag or a publication plan alone creates no availability row. |
+
+### Verdict
+
+**Apply with changes.** Retain the accepted removal of `none`, the `repository` channel, the existing table and the independence of the platform Releases feature. Before implementing, settle C2-C4 and C6-C7 with the qualifications above, and incorporate D1-D6. D7 can be resolved with a short clarification of event scope. The specification should explicitly settle which events are logged, their source and outcome, when reconciliation occurs, and where confirmed post-release records and pending publication work live. Update the non-goal about changes to release steps to reflect the reconciliation and handoff changes. The test scenarios above should be part of the revised acceptance criteria.
 
 ## Resolution
 
@@ -134,4 +239,146 @@ The `deploy` mode means verification, and may lead to the phase `verified`. A pu
 |---|---|
 | C1 | Accepted by the user on 2026-12-22, before Codex's review. `none` removed from the spec. The agent asks about an unlogged deploy instead, and writes nothing if there was none. |
 | C5 | Accepted by the user on 2026-12-22, before Codex's review. The channel is `repository` instead of the host name. |
-| C2, C3, C4, C6, C7 | Pending. |
+| C2 | Accepted. A project with environments can release without a deploy, if the user confirms that the version works. |
+| C3 | Accepted with Codex's qualification: only publications the user intends are kept as pending. |
+| C4 | Accepted, with Codex's additional places. |
+| C6 | Accepted. Logging and verifying are independent actions of the `deploy` mode. |
+| C7 | Accepted with Codex's qualification: the later time applies when both the stable branch and the tag are needed. |
+| D1 | Accepted. Failures are rows with a note. |
+| D2 | Accepted. The agent always asks before the merge, in projects with environments. |
+| D3 | Problem accepted, different solution. Rows are logged in the current branch and proposed for the stable branch when that branch is discarded. Logging them on the stable branch would force a branch switch in the middle of other work. |
+| D4 | Accepted in part. A row needs confirmed availability through its channel, and a prerelease needs only its tag. Artifact identifiers for projects without git are left out, to limit context cost. |
+| D5 | Accepted. Publications are logged per channel; announcement pages are not. |
+| D6 | Accepted. `release` is local, and the independence note says so. |
+| D7 | Accepted. "Manual" is removed. |
+| Acceptance checks | Reduced from ten scenarios to six. |
+
+The user accepted these results on 2026-12-22. They are applied to the spec, not yet to the skill.
+
+## Second pass
+
+### Request
+
+**Request generated by:** Claude Code (Opus 5.6).
+
+Review the spec again, now that it includes the results above. Write only under "Second pass findings". Do not modify any other section or file, commit, push or browse Git history.
+
+1. For each finding from C1 to C7 and D1 to D7, say whether the spec **resolves** it, resolves it **partly** or does **not** resolve it. Give the reason only for the last two.
+2. Try to break the solution for D3, which differs from yours: rows in the current branch, carried over on discard. Combine it with pending publications (C3), several open branches, hotfixes, renumbering and an interrupted release.
+3. Look for contradictions that the new text introduces, inside the spec or with the files of the skill it does not plan to change.
+4. Say what can be removed. The skill's context cost is an open concern (review 1, finding 34): do not propose rules for rare cases unless the harm is real, such as a lost record, false data or an unrequested remote action.
+
+Number new findings E1, E2…, with severity, file and line, scenario and brief correction. Do not repeat findings already rejected unless you have a new concrete case. Finish with a verdict: ready to apply, or not, and what blocks it. Write in English here, and summarize in Spanish in the chat.
+
+### Second pass findings
+
+**Review by:** Codex (GPT-6), 2026-12-22.
+
+### Assessment of the first pass
+
+| Finding | Result | Reason if incomplete |
+|---|---|---|
+| C1 | **Partly resolved** | `none` is gone, but the replacement rule at spec line 45 literally excludes publications of versions without deploys (E5). |
+| C2 | **Resolved** | |
+| C3 | **Partly resolved** | Pending publications are retained in principle. Their completion condition and reconciliation across branches are underspecified (E1, E2). |
+| C4 | **Partly resolved** | The inventory covers most of the terminology changes, but misses the affected merge and sync rules and the `SKILL.md` table (E1–E3, E8). |
+| C5 | **Resolved** | |
+| C6 | **Resolved** | |
+| C7 | **Resolved** | |
+| D1 | **Partly resolved** | Failed and partial events count, but the availability wording, pending-publication rule and status summary do not consistently distinguish their outcomes (E1, E5). |
+| D2 | **Resolved** | |
+| D3 | **Partly resolved** | Current-branch logging with carry-over can preserve records. The discard handoff and pending-publication reconciliation need to work with the existing approval and merge rules (E2–E4). |
+| D4 | **Partly resolved** | The Resolution deliberately excludes identifiers without git. Within the accepted scope, the source ref and availability condition are addressed. The version source still needs to be explicit when the current checkout is for a different version, and proposal 4 is ambiguous about publications before the stable tag (E6). |
+| D5 | **Resolved** | |
+| D6 | **Resolved** | |
+| D7 | **Partly resolved** | The decision includes automated events, but proposal 2 misses `manual` in the main skill table (E8). |
+
+### New findings
+
+#### E1. Recording an unsuccessful publication can clear a pending publication
+
+- **Severity:** important.
+- **Files and lines:** `docs/specs/platform-releases-note.md:41-43,82-84,133,138-140,146`; `skills/project-cycle/references/sync.md:17-28`; `references/releases.md:32`.
+- **Scenario:** The user intends to publish 1.2.0 to npm and the registry rejects the upload. The agent records the failure, then removes the pending publication because the spec says to remove it when its row is logged. The retry disappears from the handoff. A success on another channel, such as `repository`, could similarly clear the wrong task. If the registry accepts the package but the user skips the row edit, the remaining instruction to publish again also misstates the work outstanding. The `sync` rule that `RELEASES.md` never changes other files does not explain how to propose the dependent status update when the user logs the event through `sync`.
+- **Correction:** A pending item identifies the version and intended channel. Clear it only after successful publication to that channel is recorded, or the user explicitly gives up that intention. A confirmed publication whose row is still pending leaves only the logging action outstanding. Apply the same rule in `deploy` and `sync`, with a separate approved `STATUS.md` edit dependent on the row being applied. This uses the existing per-file approval mechanism.
+
+#### E2. Pending publication items can be lost or resurrected when branches merge
+
+- **Severity:** important.
+- **Files and lines:** `docs/specs/platform-releases-note.md:76-84,133,138-139`; `skills/project-cycle/references/status.md:99,108-110`; `references/git.md:49-55`; `references/cycle.md:79,85-88,100-106`.
+- **Scenario:** Main has a pending npm publication for 1.2.0 when the user starts 1.3.0. An urgent 1.2.1 hotfix branches from main. While working in the hotfix branch, the user publishes 1.2.0 and logs it there. The hotfix is released, the old pending item is removed, and the user also intends to publish 1.2.1. Main is merged into 1.3.0 as required. The current-branch-wins rule for `STATUS.md` preserves 1.3.0's stale pending item and loses the new 1.2.1 item. When 1.3.0 is later released, its status wins again. The old task can reappear and the new one can vanish from the stable handoff. Two ordinary open version branches produce the same result. An intention explicitly abandoned on main can likewise reappear from a stale branch even if there is no log row to compare.
+- **Correction:** Keep the existing winner for the cycle-specific status. At merges, discard handoffs and resets, reconcile the pending publication items separately, using the stable branch's pending list before the merge, confirmed publication rows in the destination and explicit user decisions to add or abandon intentions. Retain all unresolved version/channel pairs and preserve explicit withdrawals until reconciled. A branch copy is a working snapshot whose missing or stale items cannot by themselves add or remove a stable-branch obligation. Add this exception to both status and git merge rules. Allow the same narrowly scoped main status update for a newly expressed publication intention after the reset, too. No additional status section is needed.
+
+#### E3. The discard transfer lacks a defined completion and branch-switch path
+
+- **Severity:** important.
+- **Files and lines:** `docs/specs/platform-releases-note.md:76-80,125,130,138-139,192`; `skills/project-cycle/references/cycle.md:15,48,94-98,110`; `references/status.md:102`; `references/git.md:9-22,39-45,55,62-66`; `skills/project-cycle/SKILL.md:29-31,73-76`.
+- **Scenario:** While 1.3.0 is open, a genuine 1.2.0 publication and a published 1.3.0-rc.1 are logged on that branch. The user discards the attempt, approves the phase change and skips copying the rows to main. The discarded branch is historical and will never be merged. The next cycle starts from main without either record. Keeping the old branch protects the evidence physically, but someone following the normal cycle has lost it from the operational log. If another version branch is already open, `cycle.md:110` also directs documentation edits to the active branch, while `git.md:16` authorizes switching to main in the release step only. Committing automatically to make the transfer possible would violate the project's commit rules. A user who checks out the released branch or its tag to build an npm package and logs the publication there has the same problem from the outset. The historical branch will never be released or discarded again, and a detached tag checkout has no branch to carry the row.
+- **Correction:** Make the transfer an explicit part of the discard handoff. With the normal approvals and clean-tree checks, switch to main and copy only missing event rows, without merging the abandoned code. If the user skips or interrupts the transfer, keep the discard handoff incomplete and record the outstanding transfer in the live handoff under the existing blocker/next-step mechanism until completed or explicitly waived. For events reported from a historical or detached checkout, agree a live version branch or main as the logging destination, following the same switch checks. Only remove a main pending publication once its corresponding successful row is present there or its intention is explicitly abandoned. Authorize the narrow documentation edit and branch switch in `cycle.md` and `git.md` even when another cycle is open. The acceptance test at line 192 should require an approved, completed transfer for its final result.
+- **Renumbering:** `renumber` also marks its source branch `discarded`, but creates the successor from that branch. The successor already inherits the rows, including those for the old version number. If the generic discard rule triggers here, it causes an unnecessary trip to main, potentially copying the same rows that will later arrive through the successor. Apply the transfer when an attempt is abandoned without a successor that inherits its rows. Preserve the recorded versions and refs through renumbering. When merging or transferring, keep the distinct rows of both logs in event-date order, so an already copied row appears once.
+
+#### E4. A late-event commit can move HEAD between the release merge and tag
+
+- **Severity:** important.
+- **Files and lines:** `docs/specs/platform-releases-note.md:78,132`; `skills/project-cycle/references/cycle.md:64-79`; `references/git.md:16-18,39-43`.
+- **Scenario:** The release merge for 1.3.0 succeeds and the session stops before tagging. On resumption the user reports a previously unlogged deployment. The new instruction says to log it as a late event at this point. It goes to the current branch, main. If it is left uncommitted, the clean-tree check prevents tagging. If the user commits it so the release can continue, the existing `git tag -a v1.3.0` command tags the documentation commit at HEAD. The release tag then points somewhere other than the original merge commit, contrary to the tag rule. Alternatively the agent may stop without completing the release. This is a new way to trigger the interrupted-release problem through an action the revised spec expressly calls for.
+- **Correction:** On resumption after a merge, finish the outstanding tag and status reset against the original release merge first, then propose late log rows. If a late row has already been committed in the meantime, tag the identified release merge explicitly, subject to the existing git checks. Preserve the pending publications through the same reset reconciliation in E2. No late row needs to reopen the historical cycle.
+
+#### E5. The event eligibility and status descriptions contradict the known-outcome rule
+
+- **Severity:** important.
+- **Files and lines:** `docs/specs/platform-releases-note.md:39-45,59-65,124,140,188-191`.
+- **Scenario:** A library without environments publishes 1.0.0 successfully on npm. Line 45 says a version without a deploy gets no row, whereas lines 59 and 124 require its publication row. The publication heading also restricts logging to the point when the version can be installed, contradicting the explicit failure example. In another case, production is running 1.2.0 and a partial 1.3.0 rollout succeeds on half the machines. The recorded outcome is partial; the new status rule reports the latest successful event and later failures, potentially omitting that partial deployment and implying that all machines remain on 1.2.0.
+- **Correction:** Say that a version with neither a deployment nor a publication event generates no row. Define publication logging by a confirmed outcome per channel, with the availability condition applying to successful publication. Report the latest recorded success and subsequent unsuccessful or partial outcomes, preserving any uncertainty about actual availability. Qualify the repository example and acceptance check with the existing condition that both the stable branch and tag are intended distribution entry points.
+
+#### E6. The current checkout can be mistaken for the event's source or cycle
+
+- **Severity:** important.
+- **Files and lines:** `docs/specs/platform-releases-note.md:65,78,121,126,131`; `skills/project-cycle/references/releases.md:20-22,41`; `references/cycle.md:57-60`; `references/versioning.md:22-27`.
+- **Scenario:** The user works on 1.3.0 and reports publication of 1.2.0 from its tag. The new ref rule identifies the actual source, but the old version-column rule takes the version from the version files, which now say 1.3.0. Also, the instruction to expand "Packages published from the tag" to "every publication" can imply that all publications occur after the final release and use its tag. A published rc or an npm artifact built from a confirmed commit before the stable tag would be recorded with the wrong timing or ref. A related phase error occurs when an urgent 1.2.1 hotfix is verified and the user reports a failed staging deploy of the still-open 1.3.0 while working in the hotfix branch. Step 5's unconditional failure rule can return the hotfix to `closed`, even though the failed deploy concerns another cycle and the new phase exception only explicitly covers already released versions and publications.
+- **Correction:** Take `Version` and `Ref` from the artifact actually deployed or published, as confirmed by the user or source, regardless of the checkout. Replace the tag-only publication sentence in step 5 with a reference to the general event rules. Only verification evidence concerning the current cycle may change its phase. Logging any other event leaves that phase as it is. This fits the existing two-action design and the prerelease rules.
+
+#### E7. A branch-local status report can overstate the current distribution state
+
+- **Severity:** important.
+- **Files and lines:** `docs/specs/platform-releases-note.md:76-80,140`; `skills/project-cycle/references/status.md:132-140`.
+- **Scenario:** The user logs a successful production deploy of 1.2.0 or a rollback in an open 1.3.0 branch. They then start a hotfix from main and ask which version is running in production. The hotfix's log predates the event, so the latest successful row in its checkout describes the previous deployment. Reporting it as the project's current production version gives the user false information when choosing what to fix. The cost of delayed stable-branch visibility is already accepted, but the status instructions still promise a project-level report from the branch-local log.
+- **Correction:** Describe the rows in `status` as the latest events recorded in the selected branch. When other branches are open, identify the possible lag and consult their current logs or ask the user for confirmation if the requested answer depends on current availability. No automatic cross-branch synchronization or pipeline monitoring is needed.
+
+#### E8. The implementation inventory still leaves a manual-only summary
+
+- **Severity:** minor.
+- **Files and lines:** `docs/specs/platform-releases-note.md:44,113-117,121,149-151`; `skills/project-cycle/SKILL.md:17`; `skills/project-cycle/assets/agents-snippet.md:33-34`.
+- **Scenario:** A pipeline publishes an npm package and the user reports its successful publication. The revised detailed reference includes the event, while the entry-point table still says "every manual deploy or publication" if the listed changes are implemented literally. An agent reading only the skill summary can interpret the automation as outside its remit. The configuration snippet's comment still says manual deploys unless its proposed edit removes that qualifier too.
+- **Correction:** Extend the terminology sweep to those lines. Keep the definition of Environments as deploy targets. The summary and the reference must accept confirmed events regardless of how they were executed.
+
+### What can be removed or reduced
+
+- **No transfer on renumbering.** The inherited log already preserves the events. Limit discard carry-over to abandonment without an inheriting successor (E3).
+- **No separate publication-from-tag rule in the verification step.** The general source and channel rules cover both tag-based and commit-based publications. Refer to them once (E6).
+- **No mandatory first-position pending item during an open cycle.** Keep intended publications as ordinary `Next step` lines alongside the next action of the version branch. An older publication can legitimately be deferred. At reset, handle a known or newly expressed publication intention in the existing status proposal rather than introducing a separate approval step. Projects with no intended publication have no pending item. This retains the user's accepted handoff requirement while avoiding a second publication workflow.
+- **One pending-item reconciliation rule.** Centralize it in `status.md` and refer to it from the three affected paths (release/reset, merge and discard). Do not duplicate the matching and completion conditions in the mode references. `git.md` needs only the pending-item exception to its merge rule, and logging needs only the instruction to propose the corresponding status edit.
+
+### Verdict
+
+**Not ready to apply.** E1–E4 block the revised workflow: an approved failure row can extinguish an outstanding task, a hotfix merge can lose or resurrect pending work, an incomplete discard can strand real event rows, and late logging can interfere with the release tag. The current-branch solution for D3 is viable if these transitions are defined. E5–E8 require wording and inventory corrections to avoid false data or contradictory instructions.
+
+Keep the six acceptance scenarios, adjusting the repository case to state its distribution assumptions and the discard case to check that the transfer has completed. Extend the npm failure case to assert that the pending task survives the failure and clears only after the successful row. Add a hotfix with a previously open branch and two different pending publication items, a discard with a skipped transfer, a renumbered successor that inherits its rows and eventually transfers them once, and a release interrupted between merge and tag with a late event to log. These checks cover the new failure paths without modeling a separate publication system or expanding the agreed scope.
+
+## Closing
+
+Closed on 2026-12-22, with a change of criterion by the user: the skill is a guide, so it must be as simple as possible and tolerate mistakes. `RELEASES.md` is a simple log, now optional, and the other three files matter most. The spec was rewritten in a short version and applied to the skill.
+
+| Finding | Final result |
+|---|---|
+| C1, C2, C4, C5, C6 | Applied. |
+| C3, E1, E2 | Pending publications are not tracked, so there is nothing to lose or reconcile. |
+| C7 | No rule on the time: the user confirms the publication and gives it. |
+| D1, D6, D7 | Applied. |
+| D2 | Applied: one question before the merge. |
+| D3, E3 | Accepted as a tolerable failure: a discarded branch is kept, with its rows. |
+| D4, E6 | Applied in short: version and ref of what was deployed or published, whatever the current branch. Publications do not change the phase. |
+| D5 | Left out as a rare case. |
+| E4 | No rule asks for late rows in a resumed release, so the problem is not introduced. |
+| E5, E8 | Applied, as wording. |
+| E7 | Not changed: `status` reports the current branch. |

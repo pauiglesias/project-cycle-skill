@@ -15,7 +15,7 @@ Judge every update against this rule. If a newcomer could not continue the work 
 ## Scope
 
 - It describes **the current cycle**, not the whole project. It accumulates during the cycle and is reset when the cycle ends (see "On `main`" below).
-- History before the cycle lives in `CHANGELOG.md`, intention in `ROADMAP.md`, deploys in `RELEASES.md`. Do not copy them.
+- History before the cycle lives in `CHANGELOG.md`, intention in `ROADMAP.md`, deploys and publications in `RELEASES.md`. Do not copy them.
 - **No contract with `ROADMAP.md`.** A cycle can drift from the plan: unplanned work, blockers, changes of direction. `STATUS.md` records what actually happens in the branch and is never kept in sync with the roadmap. Coherence is required only for closed versions, between `CHANGELOG.md` and the `shipped` lines of `ROADMAP.md` (`changelog.md`).
 - **Lightweight**: one line per item, schematic, grouped when possible. The whole file should be readable in about a minute.
 
@@ -62,7 +62,7 @@ Judge every update against this rule. If a newcomer could not continue the work 
   | `idle` | The stable branch. Version branches may be open elsewhere: `status` lists them |
   | `developing` | Work is ongoing in this version branch |
   | `closed` | Changelog and roadmap written (provisional), waiting for verification |
-  | `verified at <short commit>` | Deployed where applicable and confirmed working; that commit is what the release publishes |
+  | `verified at <short commit>` | Deployed where applicable and confirmed working; that commit is what the release tags |
   | `released` | Historical: this branch was merged and tagged. The cycle is over |
   | `discarded` | Historical: this attempt was abandoned or renumbered; the reason is in **Decisions** |
 
@@ -129,13 +129,13 @@ This behavior must work even when the skill is not loaded, so `init` proposes th
 
 ## Mode `status` (read-only)
 
-1. Read `STATUS.md`: it is the answer. Read the latest rows of `RELEASES.md` for the latest deploy per environment. Read `ROADMAP.md` or `CHANGELOG.md` only if the user asks about the plan or the history.
+1. Read `STATUS.md`: it is the answer. Read the latest rows of `RELEASES.md`, if the project uses it, for the latest deploy or publication per environment. Read `ROADMAP.md` or `CHANGELOG.md` only if the user asks about the plan or the history.
 2. Check consistency with reality, without changing anything:
    - the current branch, read with git following the project's rules: it must match **Branch**;
    - the version in the version files: it must match **Version**;
    - whether `STATUS.md` has uncommitted changes;
    - on `main`, the version branches not merged yet (`git.md`, "Read-only checks"): they are the open cycles.
-3. Report where the project is: what is done, what is in progress, the decisions, the next step, the latest deploy per environment, the **Updated** date (so the user can judge whether the snapshot is current), and any inconsistency found.
+3. Report where the project is: what is done, what is in progress, the decisions, the next step, the latest deploy or publication per environment, the **Updated** date (so the user can judge whether the snapshot is current), and any inconsistency found.
    - On `main`, list the open cycles: `idle` describes the stable branch, not the whole project.
    - On a `released` or `discarded` branch, say it is historical and name the active cycles.
 4. If `STATUS.md` is outdated or incomplete against the rule above, propose the update. Do not write it without approval.

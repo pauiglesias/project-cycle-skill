@@ -1,25 +1,27 @@
 # project-cycle-skill
 
-An [Agent Skill](https://agentskills.io) that guides an AI coding agent through a project's version cycle, step by step and always with your approval. It also keeps four project files that describe the project in time.
+An [Agent Skill](https://agentskills.io) that guides an AI coding agent through a project's version cycle, step by step and always with your approval. It also keeps three project files that describe the project in time, plus an optional log of deploys and publications.
 
 It works with any agent that supports `SKILL.md` skills: Claude Code, Codex CLI, Gemini CLI and others.
 
 ## Requirements and scope
 
-- **git**, with at least one commit on the stable branch (`main` by default, configurable), for the branch, merge and tag steps. Without git, the skill only maintains the four files.
+- **git**, with at least one commit on the stable branch (`main` by default, configurable), for the branch, merge and tag steps. Without git, the skill only maintains the project files.
 - **A version source**: the files where the version number lives (`package.json`, a plugin header…), or a `VERSION` file that `init` can create.
 - **One versioned project per repository, with a single release line.** Monorepos with independently versioned projects, and maintenance of older release lines, are not supported yet.
 
-## The four project files
+## The project files
 
 | File | Time | Holds |
 |---|---|---|
 | `CHANGELOG.md` | past | What was shipped. Newest first, [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. |
-| `RELEASES.md` | past | Every manual deploy or publication that happened: date and time, version, environment, exact commit or tag. |
+| `RELEASES.md` | past | Optional. The deploys and publications that happened: date and time, version, environment, exact commit or tag. |
 | `STATUS.md` | present | The handoff of the current cycle: where it comes from and why, what is done, decisions, what's going on, next step. Enough to continue the project without exploring the code. |
 | `ROADMAP.md` | future | What is intended, nearest first. Entries are never moved or deleted, only marked. |
 
 `CHANGELOG.md` and `ROADMAP.md` are two sides of the same coin: same version blocks, same sections (`Added`/`Add`, `Fixed`/`Fix`…). Only the tense and the reading direction change.
+
+`RELEASES.md` is a simple log, and the least important of the four. It is not a copy of the Releases of GitHub, GitLab or similar platforms, and the skill does not create them. To do without it, add this line to the project's `AGENTS.md` or `CLAUDE.md`, and the agent will not ask about it: "Do not use `RELEASES.md` in this project."
 
 ```
 CHANGELOG.md   ↑ past     (top = most recent)
@@ -35,7 +37,7 @@ When a version ships, its roadmap block collapses to one line. Only the deviatio
 2. **start**: create the branch `X.Y.Z-slug` from `main` and bump the version in every version file.
 3. **develop**: work and fix inside the branch.
 4. **close**: write the changelog, collapse the roadmap block and update the status. This is provisional until the release: the version can be reopened.
-5. **verify**: deploy to your environments (each deploy is logged in `RELEASES.md` with its exact commit), or, for projects that are not deployed, verify the version your own way. The verified commit is recorded.
+5. **verify**: deploy to your environments (each deploy is logged in `RELEASES.md` with its exact commit), or verify the version your own way. The verified commit is recorded.
 6. **release**: check that the branch is still the verified commit, write the final release date, merge with `--no-ff` into `main` and create the annotated tag `vX.Y.Z`. The branch is kept, marked as released. An interrupted release can be resumed.
 
 There are also `init` (set up a project), `status` (read-only report), `hotfix`, `renumber` and `sync` (review every file against reality) modes. Prereleases (`-rc.N`) are tagged on the version branch and never reach `main`.
@@ -97,7 +99,7 @@ Ask the agent to set up the project cycle, for example *"set up project-cycle in
 - reads `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`;
 - detects where the version lives (`package.json`, WordPress plugin header, `readme.txt`, `pyproject.toml`…);
 - proposes the missing configuration sections;
-- determines the current state (last release, open cycles) and creates the four files from it.
+- determines the current state (last release, open cycles) and creates the project files from it.
 
 The configuration lives in the project's `AGENTS.md`, because some of these rules must be active even when the skill is not loaded. Agents that do not read `AGENTS.md` by default get a bridge file with the single line `@AGENTS.md`: `CLAUDE.md` for Claude Code, `GEMINI.md` for Gemini CLI. See [`skills/project-cycle/assets/agents-snippet.md`](skills/project-cycle/assets/agents-snippet.md):
 
@@ -107,7 +109,8 @@ The configuration lives in the project's `AGENTS.md`, because some of these rule
 | `## Version files` | Every place where the version number lives, kept in sync on each bump. |
 | `## Stable branch` | Optional. Default: `main`. |
 | `## Environments` | Optional. Deploy environments for `RELEASES.md`. Without it, versions are verified without deploys. |
-| `## Project files` | Optional. A directory for the four files instead of the root. |
+| `## Project files` | Optional. A directory for the project files instead of the root. |
+| `## Releases log` | Optional. Include it only to turn `RELEASES.md` off. |
 | `## Version cycle` | The pointer to the skill and the always-on rule to propose `STATUS.md` updates after significant changes. |
 | `## Git rules` | Optional, always-on git rules: commit policy, staging, history. Project rules override the skill's defaults. |
 
@@ -120,6 +123,7 @@ Just talk to the agent:
 - *"Start version 1.3.0"* → `start`
 - *"We're done, close the version"* → `close`
 - *"Deployed to production just now"* or *"Tested, it works"* → `deploy` (verification)
+- *"Published to npm just now"* → `deploy` (logs it)
 - *"Merge and tag it"* → `release`
 - *"Update the project files"* → `sync`
 

@@ -1,6 +1,8 @@
 # Adversarial review of project-cycle
 
-Branch `1.0.0-initial-release` · 2026-12-22
+Branch `1.0.0-initial-release` · 2026-12-22 · **Status:** closed
+
+Closed with finding 19 accepted as is and finding 34 (context cost) to be measured in the real-project test.
 
 ## Review request
 

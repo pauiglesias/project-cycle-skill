@@ -52,12 +52,12 @@ Set the phase to `closed` only once the changelog and roadmap edits are applied.
 The version is verified before it is released. How depends on the project:
 
 - **With deploy environments** (an "Environments" section in the project instructions): the user deploys, or you deploy only with explicit approval and following project instructions. There may be several deploys (staging, then production, redeploys). For each deploy that **has happened**, propose a row in `RELEASES.md` with the deployed commit (`releases.md`).
-- **Without deploy environments** (libraries, packages, skills): the user verifies the version their own way (tests, review, a trial install) and confirms it.
+- **Without deploy environments** (libraries, packages, skills), or when the user prefers not to deploy this version: the user verifies it their own way (tests, review, a trial install) and confirms it.
 
-When the user confirms that the version works, propose phase `verified at <short commit>` in `STATUS.md`. That commit is what the release will publish.
+When the user confirms that the version works, propose phase `verified at <short commit>` in `STATUS.md`. That commit is what the release will merge and tag.
 
 - **Failed or partial deploy, or rollback:** log it in `RELEASES.md` with a note. The phase stays `closed`, or goes back from `verified` to `closed`, with the problem under **Blockers**. Fixing it means reopening (step 4).
-- **Packages published from the tag** (npm, Composer, PyPI…): their publication happens after the release. Log it in `RELEASES.md` with the tag as its ref.
+- **Publications** (npm, Composer, PyPI, the repository itself…): they normally happen after the release, from the tag. Log them in `RELEASES.md` once the user confirms them. They do not change the phase.
 
 ### 6. Release (mode `release`)
 
@@ -67,7 +67,8 @@ Propose it only in phase `verified`. Every sub-step first checks whether it is a
    - the tree is clean and the branch is the chosen one, not a discarded attempt;
    - the tag `vX.Y.Z` does not exist yet, or already points to this release's merge commit (resume);
    - the branch head is the verified commit, or differs from it only in the project files (`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `RELEASES.md`). Otherwise the code changed after verification: stop and go back to step 5;
-   - if another version branch with a lower number is still open, warn: releases go in ascending order.
+   - if another version branch with a lower number is still open, warn: releases go in ascending order;
+   - in projects with environments, ask once whether any deploy of this version is missing from `RELEASES.md`. If not, write nothing.
 2. **Finalize in the branch**, so that the tag carries final documents. Separate items:
    - the release date in the `CHANGELOG.md` heading and in the `ROADMAP.md` `shipped` line;
    - `STATUS.md`: version `X.Y.Z (released YYYY-MM-DD)`, phase `released`.

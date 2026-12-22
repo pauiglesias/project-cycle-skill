@@ -1,6 +1,6 @@
 ---
 name: project-cycle
-description: Manage a project's version cycle and its four project files, STATUS.md (present), CHANGELOG.md (past), ROADMAP.md (future) and RELEASES.md (deploy log). Use when the user asks for the state of the project or of its current version, or asks about versions, releases, the roadmap, the changelog or deploys - planning, postponing or discarding roadmap items, starting, bumping, renumbering, closing, verifying or releasing a version, logging a deploy, merging the version branch and tagging, doing a hotfix - or wants these four files updated or set up. Not for the status of a single coding task or for other documentation.
+description: Manage a project's version cycle and its project files, STATUS.md (present), CHANGELOG.md (past), ROADMAP.md (future) and the optional RELEASES.md (log of deploys and publications). Use when the user asks for the state of the project or of its current version, or asks about versions, releases, the roadmap, the changelog or deploys - planning, postponing or discarding roadmap items, starting, bumping, renumbering, closing, verifying or releasing a version, logging a deploy or publication, merging the version branch and tagging, doing a hotfix - or wants these files updated or set up. Not for the status of a single coding task or for other documentation.
 license: MIT
 compatibility: Branch, merge and tag steps need git. Works with any agent that supports Agent Skills.
 metadata:
@@ -9,16 +9,18 @@ metadata:
 
 # Project Cycle
 
-An assisted, step-by-step protocol to develop, close, verify and release versions. It also keeps four project files that describe the project in time. They live at the project root by default, or in the directory set in the project instructions (see "Project configuration"):
+An assisted, step-by-step protocol to develop, close, verify and release versions. It also keeps three project files that describe the project in time, plus an optional log of deploys and publications. They live at the project root by default, or in the directory set in the project instructions (see "Project configuration"):
 
 | File | Time | Edited by | Holds |
 |---|---|---|---|
 | `CHANGELOG.md` | past | prepending a version block | what was shipped (the fact) |
-| `RELEASES.md` | past | adding a row, by date | every manual deploy or publication: when, what, where |
+| `RELEASES.md` | past | adding a row, by date | optional: deploys and publications, when, what and where |
 | `STATUS.md` | present | accumulating during the cycle, reset at release | the handoff of the current cycle: enough to continue the project |
 | `ROADMAP.md` | future | marking in place | what is intended (the intent) |
 
-`CHANGELOG.md` and `ROADMAP.md` are two sides of the same coin: same structure, same section names and same version order. Only the tense and the reading direction change. `RELEASES.md` is independent: logging a deploy never changes the changelog or the roadmap.
+`CHANGELOG.md` and `ROADMAP.md` are two sides of the same coin: same structure, same section names and same version order. Only the tense and the reading direction change. `RELEASES.md` is independent: logging a deploy or publication never changes the changelog or the roadmap.
+
+The `release` mode is local: it finalizes the documents, merges and tags. Pushing, publishing to a registry or creating a Release in GitHub, GitLab or similar is a separate action: do it only if the user explicitly asks. `RELEASES.md` is not a copy of the platform's Releases.
 
 Scope: one versioned project per repository, with a single release line (`references/cycle.md`, "Prerequisites and scope").
 
@@ -43,10 +45,11 @@ Look for these sections in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`:
 | **Language**: the language of the prose in the project files. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English, which keeps the files mirrored and parseable | no | English |
 | **Stable branch** | no | `main` |
 | **Environments**: deploy environments, such as `staging` and `production` | no | none: versions are verified without deploys |
-| **Project files**: a directory, relative to the project root, where the four files live together, such as `docs/project/` | no | the root |
+| **Project files**: a directory, relative to the project root, where the project files live together, such as `docs/project/` | no | the root |
+| **Releases log**: the line "Do not use `RELEASES.md` in this project." turns that file off. Then never create it, propose rows or ask about it, and leave it out of any step that mentions it | no | the file is used |
 | **Git rules**: how git must be invoked | no | the defaults in `references/git.md` |
 
-Every mention of `main` means the stable branch, and every mention of the four files means their configured location. Do not propose `init` or new sections only because an optional section is absent: its default applies.
+Every mention of `main` means the stable branch, and every mention of the project files means their configured location. Do not propose `init` or new sections only because an optional section is absent: its default applies.
 
 ## Modes
 
@@ -59,7 +62,7 @@ Infer the mode from the request. If unclear, read `STATUS.md` and report where t
 | `plan` | Add, retarget, postpone or discard roadmap items | `references/roadmap.md` |
 | `start` | Begin a version: branch and version bump | `references/cycle.md`, `references/versioning.md`, `references/git.md`, `references/status.md` |
 | `close` | Development and testing done: write the changelog, update the roadmap and status | `references/cycle.md`, `references/changelog.md`, `references/roadmap.md`, `references/status.md` |
-| `deploy` | Verification: a deploy has happened, or the user confirms the version works | `references/cycle.md`, `references/releases.md`, `references/status.md` |
+| `deploy` | A deploy or publication has happened, or the user confirms the version works (verification) | `references/cycle.md`, `references/releases.md`, `references/status.md` |
 | `release` | Verified: finalize the documents, merge to `main` and tag | `references/cycle.md`, `references/git.md`, `references/changelog.md`, `references/roadmap.md`, `references/status.md` |
 | `hotfix` | A fix, either inside the open version or urgently on top of `main` | `references/cycle.md`, `references/git.md` |
 | `renumber` | An open version must change its number | `references/cycle.md`, `references/git.md`, `references/roadmap.md`, `references/status.md` |

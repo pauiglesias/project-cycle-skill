@@ -6,7 +6,7 @@ Sets up the cycle in a project, new or existing. Every write needs approval. Pro
 
 Check, read-only:
 
-- **No git repository:** the four files can still be kept, but the branch, merge and tag steps are unavailable. Offer `git init` (`git.md`). The user decides.
+- **No git repository:** the project files can still be kept, but the branch, merge and tag steps are unavailable. Offer `git init` (`git.md`). The user decides.
 - **A repository without commits:** the stable branch needs a first commit before any version branch can start. Say so; the commit follows the project's commit rules.
 - **The stable branch:** if it is not `main` (for example `master`), propose the "Stable branch" section.
 - **Scope:** if the repository holds several independently versioned projects, say that the skill supports one versioned project per repository (`cycle.md`, "Prerequisites and scope"), and let the user decide whether to go on.
@@ -18,6 +18,7 @@ Read `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the root. If one is only a poin
 - **Language:** if missing, ask the user. The default is English.
 - **Version files:** if missing, detect candidates (step 3).
 - **Stable branch, Environments, Project files:** optional. Propose them only if step 1 or the user's answers need them. Ask whether the project is deployed to environments; if not, versions are verified without deploys.
+- **Releases log:** ask whether the user wants `RELEASES.md`, an optional log of deploys and publications. If not, propose the line "Do not use `RELEASES.md` in this project." and do not create the file.
 - **Version cycle:** the pointer to this skill and the always-on rule to propose `STATUS.md` updates after significant changes.
 - **Git rules:** if missing, offer the snippet's rules as a starting point. They are optional; the user decides.
 
@@ -63,7 +64,7 @@ For each of `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md`, at the 
 - **Existing in a different location than configured:** propose moving them, keeping their content.
 - **An older status or roadmap file elsewhere** (for example `docs/claude/status.md`): propose migrating its content and removing or pointing the old file.
 
-Do not invent past deploys for `RELEASES.md`: start it empty unless the user provides them.
+Do not invent past deploys or publications for `RELEASES.md`: start it empty unless the user provides them.
 
 Propose the files as separate items, to approve all at once or one by one.
 

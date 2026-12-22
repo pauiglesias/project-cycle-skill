@@ -30,7 +30,7 @@ The project version lives in these places. Keep them all in sync when bumping:
 
 ## Environments
 
-<!-- Optional. The environments manual deploys go to, as logged in RELEASES.md.
+<!-- Optional. The environments the project is deployed to, as logged in RELEASES.md.
 Omit when the project is not deployed (libraries, packages): versions are then verified without deploys. -->
 - `staging`
 - `production`
@@ -39,6 +39,11 @@ Omit when the project is not deployed (libraries, packages): versions are then v
 
 <!-- Optional. Omit to keep the files at the project root. -->
 `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` live in `<docs/project/>`.
+
+## Releases log
+
+<!-- Optional. Include only to turn RELEASES.md off, and drop it from the other sections. -->
+Do not use `RELEASES.md` in this project.
 
 ## Version cycle
 

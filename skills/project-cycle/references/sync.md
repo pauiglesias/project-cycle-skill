@@ -13,7 +13,7 @@ The user asks to bring the project files up to date, for example "update the doc
    - **`STATUS.md`:** the header fields (version, phase, branch, from), and whether **Done**, **Decisions**, **Now** and **Next step** are enough for someone else to continue (`status.md`).
    - **`CHANGELOG.md`:** a released version (a tag on `main`) without its block; a block whose version has no tag.
    - **`ROADMAP.md`:** a shipped version not collapsed, a `shipped` line missing or with a date different from the changelog's, an open branch whose version is not `in progress`.
-   - **`RELEASES.md`:** a deploy the user mentions that has no row. You cannot detect deploys; ask.
+   - **`RELEASES.md`:** a deploy or publication the user mentions that has no row. You cannot detect them; ask.
 3. **Present one item per file**, in this order: `RELEASES.md`, `CHANGELOG.md`, `ROADMAP.md`, `STATUS.md`. Each item shows its proposed change. Files that are up to date are named as such.
 4. **Ask how to proceed:** all at once, or one by one. In one by one, for each file the user can:
    - **approve:** apply it;
