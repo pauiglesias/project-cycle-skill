@@ -30,6 +30,7 @@
 - Project files: CHANGELOG (past), STATUS (present) and ROADMAP (future) are the core; RELEASES (deploys and publications) is an optional, simple log
 - The skill is a guide: as simple as possible and tolerant to mistakes. No rules for rare cases
 - ROADMAP is the intention and stays faithful to it: a shipped version keeps all its entries, with optional marks and notes. It is independent from CHANGELOG (replaces the earlier mirror and collapse)
+- The reasons behind decisions go in the changelog entry when they matter to understand the change, and in the roadmap for what was postponed or discarded. A separate DECISIONS.md was considered and rejected: one more file to maintain for little gain
 - Hybrid git: the cycle's operations live in the skill, always-on git rules in AGENTS.md
 - Every step lists affected files separately: approve all at once or one by one
 - Version lives in SKILL.md `metadata.version`
