@@ -22,3 +22,4 @@ What was actually shipped is in [CHANGELOG.md](CHANGELOG.md).
 - Provide an example project with the four files filled in
 - Support monorepos with independently versioned projects (tag namespaces per project)
 - Support maintenance of older release lines
+- Show a short summary of STATUS.md (version, phase, now, next step) when a Claude Code session starts, with an optional hook
