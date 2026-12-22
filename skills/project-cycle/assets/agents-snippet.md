@@ -53,6 +53,10 @@ During development, in a version branch, update `STATUS.md` without asking after
 
 Phase changes, resetting `STATUS.md` and any edit to the other project files still need approval: show the change first.
 
+When the work planned for the version seems finished and tested, propose closing it with the skill, which writes the changelog.
+
+When the user mentions work for later, outside the current version, propose adding it to `ROADMAP.md`: under `[Unscheduled]`, or under a version if they name one. Do not add ideas of your own.
+
 ## Git rules
 
 - Never commit unless the user explicitly asks. Finishing a task is not permission. Do not suggest or ask about committing.

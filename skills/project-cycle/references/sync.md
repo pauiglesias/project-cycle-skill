@@ -6,6 +6,7 @@ The user asks to bring the project files up to date, for example "update the doc
 
 1. **Gather reality, read-only:**
    - the current branch, following the project's git rules;
+   - the project instructions, for rules that conflict with the skill (`init.md`, "Rules that conflict with the skill"). Report them before the files, as a separate item;
    - the version in every version file;
    - every version tag on the stable branch, and the version branches not merged yet;
    - the full list of versions and dates in `CHANGELOG.md`, not only the latest ones.

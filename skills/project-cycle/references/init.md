@@ -19,10 +19,18 @@ Read `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the root. If one is only a poin
 - **Version files:** if missing, detect candidates (step 3).
 - **Stable branch, Environments, Project files:** optional. Propose them only if step 1 or the user's answers need them. Ask whether the project is deployed to environments; if not, versions are verified without deploys.
 - **Releases log:** ask whether the user wants `RELEASES.md`, an optional log of deploys and publications. If not, propose the line "Do not use `RELEASES.md` in this project." and do not create the file.
-- **Version cycle:** the pointer to this skill and the always-on rule to update `STATUS.md` after significant changes.
+- **Version cycle:** the pointer to this skill and the always-on rules to update `STATUS.md` after significant changes, to propose closing a finished version and to propose roadmap entries for work left for later.
 - **Git rules:** if missing, offer the snippet's rules as a starting point. They are optional; the user decides.
 
 Propose each missing section with its content filled in.
+
+**Rules that conflict with the skill.** Project rules win, so an old or contradictory rule silently changes how the cycle works. Look for them in every instructions file, also when the project is already set up:
+
+- **an outdated section of this skill:** its text differs in meaning from `assets/agents-snippet.md`, for example a "Version cycle" section that asks for approval before every `STATUS.md` update;
+- **a rule from elsewhere that contradicts the cycle:** another versioning or changelog procedure, other places for the project files, a ban on merges or tags;
+- **two instructions files that contradict each other.**
+
+For each one, quote the rule and its file, say what it changes in the cycle, and let the user choose: update it, showing the exact edit, or keep it. If they keep it, follow it and do not insist. Filled-in values, stricter git rules the cycle can adapt to (`git.md`) and differences in wording are not conflicts: do not report them.
 
 **Bridge files.** The always-on rules only work if every agent the user works with loads them. Claude Code reads `CLAUDE.md`, Gemini CLI reads `GEMINI.md` by default, and Codex reads `AGENTS.md`. For each agent the user uses whose file is missing, propose that file with the single line `@AGENTS.md`, as in `assets/agents-snippet.md`.
 
@@ -84,4 +92,4 @@ Do not force-add files to get around the rule. If none is ignored, go on without
 
 ## 7. Report
 
-Summarize what was created, what was proposed and not applied, any file left ignored by git, and the next step (usually `plan` or `start`, or the open cycle's next step).
+Summarize what was created, what was proposed and not applied, any conflicting rule the user kept, any file left ignored by git, and the next step (usually `plan` or `start`, or the open cycle's next step).

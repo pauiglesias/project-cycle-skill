@@ -24,6 +24,8 @@
 - RELEASES.md made optional and extended to publications: spec [docs/specs/platform-releases-note.md](docs/specs/platform-releases-note.md) applied to the skill
 - GEMINI.md bridge added; ROADMAP entries rewritten in the imperative
 - init checks that git does not ignore the files it creates, a problem found while testing the skill on another machine
+- init and sync warn about project rules that conflict with the skill or come from an older version of it; the other modes warn only when a rule affects the current step
+- Always-on rules to propose closing the version when its work seems finished, and to propose roadmap entries for work the user leaves for later, in AGENTS.md and the snippet
 
 ## Decisions
 - One skill with modes, in English, portable across agents: frontmatter with only standard fields

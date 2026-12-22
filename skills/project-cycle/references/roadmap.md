@@ -76,7 +76,7 @@ Do not add entries for work that was done without being planned. A version that 
 
 ## Planning operations (mode `plan`)
 
-- **Add an idea:** append it to `[Unscheduled]`, unless the user gives a target version.
+- **Add an idea:** append it to `[Unscheduled]`, unless the user gives a target version. Propose it also when the user mentions work for later in passing. Do not add ideas of your own.
 - **Schedule:** mark the entry `postponed → X.Y.Z` in `[Unscheduled]` and add it to the version block, creating the block if needed in its ordered position, with state `planned`.
 - **Retarget:** use `postponed → X.Y.Z` and add the entry to the destination.
 - **Discard:** use `discarded: <reason>`.

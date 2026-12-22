@@ -98,7 +98,7 @@ Ask the agent to set up the project cycle, for example *"set up project-cycle in
 - checks the git prerequisites and the stable branch;
 - reads `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`;
 - detects where the version lives (`package.json`, WordPress plugin header, `readme.txt`, `pyproject.toml`…);
-- proposes the missing configuration sections;
+- proposes the missing configuration sections, and warns about project rules that conflict with the skill or come from an older version of it;
 - determines the current state (last release, open cycles) and creates the project files from it;
 - checks that git does not ignore the files it created.
 
@@ -112,7 +112,7 @@ The configuration lives in the project's `AGENTS.md`, because some of these rule
 | `## Environments` | Optional. Deploy environments for `RELEASES.md`. Without it, versions are verified without deploys. |
 | `## Project files` | Optional. A directory for the project files instead of the root. |
 | `## Releases log` | Optional. Include it only to turn `RELEASES.md` off. |
-| `## Version cycle` | The pointer to the skill and the always-on rule to update `STATUS.md` after significant changes, telling the user each time. |
+| `## Version cycle` | The pointer to the skill and the always-on rule to update `STATUS.md` after significant changes, telling the user each time, to propose closing the version when its work is finished, and to propose roadmap entries for work the user leaves for later. |
 | `## Git rules` | Optional, always-on git rules: commit policy, staging, history. Project rules override the skill's defaults. |
 
 ## Usage
