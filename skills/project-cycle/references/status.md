@@ -54,15 +54,17 @@ Judge every update against this rule. If a newcomer could not continue the work 
 
 ## Fields
 
-- **Version:** the version of the current branch, exactly as written in the version files, with its state: `(unreleased)` while the cycle is open, `(released YYYY-MM-DD)` once merged into `main` and tagged. On `main`, the last released version, or `0.0.0 (unreleased)` before the first release. The previous released version is in **From**.
+- **Version:** the version of the current branch, exactly as written in the version files, with its state: `(unreleased)` while the cycle is open, `(released YYYY-MM-DD)` once released (written in the release step, just before the merge, so the tag carries it). On `main`, the last released version, or `0.0.0 (unreleased)` before the first release. The previous released version is in **From**.
 - **Phase:** one of these values, which map to the cycle in `cycle.md`:
 
   | Phase | Meaning |
   |---|---|
-  | `idle` | On `main`, no version open |
-  | `developing` | A version branch is open and work is ongoing |
-  | `closed` | Changelog written, waiting for deploy |
-  | `deployed` | Deployed, waiting for verification and release |
+  | `idle` | The stable branch. Version branches may be open elsewhere: `status` lists them |
+  | `developing` | Work is ongoing in this version branch |
+  | `closed` | Changelog and roadmap written (provisional), waiting for verification |
+  | `verified at <short commit>` | Deployed where applicable and confirmed working; that commit is what the release publishes |
+  | `released` | Historical: this branch was merged and tagged. The cycle is over |
+  | `discarded` | Historical: this attempt was abandoned or renumbered; the reason is in **Decisions** |
 
 - **Branch:** the open version branch, or `main`.
 - **From:** where this branch was created: `main at vX.Y.Z`, or `main at <short commit>` before the first release. For an alternative attempt, also name the attempt it replaces: `main at v1.2.0, replaces 1.3.0-email-digest`. Written once, at `start`. On `main`, `—`.
@@ -82,7 +84,7 @@ The agent proposes updates whenever there is a significant change; it does not w
 
 Propose updates at natural points, grouping what is pending into one proposal:
 
-- at every phase change of the cycle (start, close, deploy, release);
+- at every phase change of the cycle (start, close, verification, release, discard, renumber);
 - when a task is finished: add it to **Done** and refresh **Now** and **Next step**;
 - when something is decided or abandoned: add it to **Decisions**;
 - when a blocker appears or disappears;
@@ -90,20 +92,21 @@ Propose updates at natural points, grouping what is pending into one proposal:
 
 As always, show the change and apply it only after approval.
 
-This behavior must work even when the skill is not loaded, so `init` proposes the matching always-on rule for `AGENTS.md`/`CLAUDE.md` (see `assets/agents-snippet.md`, "Version cycle").
+This behavior must work even when the skill is not loaded, so `init` proposes the matching always-on rule for `AGENTS.md`, and bridge files (`CLAUDE.md`, `GEMINI.md`) for the agents that do not read it (see `assets/agents-snippet.md`).
 
 ## Branches and conflicts
 
 - **The current branch always wins.** When `STATUS.md` conflicts in a merge (for example when bringing a hotfix from `main` into an open branch), keep the current branch's version. Add the merge to **Decisions** if it matters (`Merged main with hotfix 1.2.1`).
 - **`STATUS.md` travels with its branch only if it is committed.** Before switching branch, if `STATUS.md` has uncommitted changes, warn the user. Do not commit on your own.
-- **Alternative attempts** (`-2`, `-3`) start from `main` with their own cycle: `From` names the attempt they replace. When an attempt is discarded, propose adding the reason to its `STATUS.md` (**Phase** stays, **Decisions** gets `Attempt discarded: <reason>`), so whoever returns to that branch understands why it was abandoned.
+- **Alternative attempts** (`-2`, `-3`) start from `main` with their own cycle: `From` names the attempt they replace. When an attempt is discarded, propose phase `discarded` in its `STATUS.md` and `Attempt discarded: <reason>` in **Decisions**, so whoever returns to that branch knows it is not to be continued, and why.
+- **Historical branches.** A branch in phase `released` or `discarded` is not a cycle to continue. Never propose its next step; point to the active cycles instead.
 
 ## On `main`
 
 `main` is the delicate place: every version branch starts from its `STATUS.md`, and every release merges into it.
 
 - **On `main`, `STATUS.md` only changes at `init` and at `release`.** While a version branch is open, do not edit it on `main`; it would conflict with the branch.
-- **At `release`**, the merge brings the branch's `STATUS.md` to `main`. In the merge, the branch's version wins. The tag `vX.Y.Z` therefore keeps the full status of the cycle that produced it.
+- **At `release`**, the branch's `STATUS.md` is first finalized in the branch (`released`, with the release date), then the merge brings it to `main`; in the merge, the branch's version wins. The tag `vX.Y.Z` therefore keeps the full, final status of the cycle that produced it, and the kept branch reads as historical.
 - **Right after the tag**, propose resetting `STATUS.md` on `main` to `idle`. This is a documentation-only change and does not consume a version:
 
   ```markdown
@@ -130,6 +133,9 @@ This behavior must work even when the skill is not loaded, so `init` proposes th
 2. Check consistency with reality, without changing anything:
    - the current branch, read with git following the project's rules: it must match **Branch**;
    - the version in the version files: it must match **Version**;
-   - whether `STATUS.md` has uncommitted changes.
-3. Report where the project is: what is done, what is in progress, the decisions, the next step, the latest deploy per environment, and any inconsistency found.
+   - whether `STATUS.md` has uncommitted changes;
+   - on `main`, the version branches not merged yet (`git.md`, "Read-only checks"): they are the open cycles.
+3. Report where the project is: what is done, what is in progress, the decisions, the next step, the latest deploy per environment, the **Updated** date (so the user can judge whether the snapshot is current), and any inconsistency found.
+   - On `main`, list the open cycles: `idle` describes the stable branch, not the whole project.
+   - On a `released` or `discarded` branch, say it is historical and name the active cycles.
 4. If `STATUS.md` is outdated or incomplete against the rule above, propose the update. Do not write it without approval.

@@ -2,6 +2,14 @@
 Recommended sections for the project's AGENTS.md (or CLAUDE.md).
 These rules must be always on, so they live in the project instructions, not in the skill.
 Replace the <placeholders> and drop what does not apply.
+
+Bridge files: agents that do not read AGENTS.md by default need their own file
+pointing to it, with this single line:
+
+    @AGENTS.md
+
+- CLAUDE.md for Claude Code
+- GEMINI.md for Gemini CLI (or set "context.fileName" to include AGENTS.md in its settings)
 -->
 
 ## Language
@@ -15,9 +23,15 @@ The project version lives in these places. Keep them all in sync when bumping:
 - `<path>` → `<field>`
 - `<path>` → `<field>`
 
+## Stable branch
+
+<!-- Optional. Omit when it is `main`. -->
+`<master>`
+
 ## Environments
 
-<!-- Optional. The environments manual deploys go to, as logged in RELEASES.md. -->
+<!-- Optional. The environments manual deploys go to, as logged in RELEASES.md.
+Omit when the project is not deployed (libraries, packages): versions are then verified without deploys. -->
 - `staging`
 - `production`
 
@@ -40,7 +54,8 @@ After any significant change (a task finished, a decision taken or abandoned, a 
 - Do not push unless the user asks.
 - Do not add attribution trailers (`Co-Authored-By` or similar) unless the user asks.
 - Write commit messages short and concrete. Use several `-m` flags for multiple lines; never use heredocs or command substitution.
-<!-- Optional, for projects that live inside a larger repository: -->
+<!-- Optional, for a project that lives inside a larger repository. Branches and tags still apply to the whole
+repository, so this is only safe when that repository holds a single versioned project. -->
 - Always run git as `git -C <project-dir> …`, never `cd … && git …`.
 - Append `-- .` to every read command (`status`, `diff`, `log`) to restrict it to the project directory.
 - Before committing, compare `git diff --cached --name-only` with `git diff --cached --name-only -- .`. If they differ, files outside the project are staged: abort and tell the user.

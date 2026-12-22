@@ -2,20 +2,30 @@
 
 Sets up the cycle in a project, new or existing. Every write needs approval. Propose, then apply.
 
-## 1. Project instructions
+## 1. Git prerequisites
 
-Read `AGENTS.md` and `CLAUDE.md` at the root. If one is only a pointer to the other, treat the target as the source of truth and write there. Check the sections from `assets/agents-snippet.md`:
+Check, read-only:
+
+- **No git repository:** the four files can still be kept, but the branch, merge and tag steps are unavailable. Offer `git init` (`git.md`). The user decides.
+- **A repository without commits:** the stable branch needs a first commit before any version branch can start. Say so; the commit follows the project's commit rules.
+- **The stable branch:** if it is not `main` (for example `master`), propose the "Stable branch" section.
+- **Scope:** if the repository holds several independently versioned projects, say that the skill supports one versioned project per repository (`cycle.md`, "Prerequisites and scope"), and let the user decide whether to go on.
+
+## 2. Project instructions
+
+Read `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the root. If one is only a pointer to another, treat the target as the source of truth and write there. Check the sections from `assets/agents-snippet.md`:
 
 - **Language:** if missing, ask the user. The default is English.
-- **Version files:** if missing, detect candidates (step 2).
-- **Environments:** optional. Ask which deploy environments exist (for example `staging`, `production`) and propose the section.
-- **Project files:** optional. If absent, the files go at the root. Mention the option only if the user wants them elsewhere, or if the files already exist in another directory.
+- **Version files:** if missing, detect candidates (step 3).
+- **Stable branch, Environments, Project files:** optional. Propose them only if step 1 or the user's answers need them. Ask whether the project is deployed to environments; if not, versions are verified without deploys.
 - **Version cycle:** the pointer to this skill and the always-on rule to propose `STATUS.md` updates after significant changes.
 - **Git rules:** if missing, offer the snippet's rules as a starting point. They are optional; the user decides.
 
 Propose each missing section with its content filled in.
 
-## 2. Detect the version
+**Bridge files.** The always-on rules only work if every agent the user works with loads them. Claude Code reads `CLAUDE.md`, Gemini CLI reads `GEMINI.md` by default, and Codex reads `AGENTS.md`. For each agent the user uses whose file is missing, propose that file with the single line `@AGENTS.md`, as in `assets/agents-snippet.md`.
+
+## 3. Detect the version
 
 Look for where the version lives. Common places:
 
@@ -33,11 +43,22 @@ Also list git tags and branches, read-only and following the project's git rules
 
 Report every occurrence and any mismatch between them. The user confirms the current version and the list of version files.
 
-## 3. Create the files
+**No version file found:** propose creating a `VERSION` file at the root with the current version, and declaring it under "Version files". If the user refuses, the skill cannot bump the version: `start`, `release` and `renumber` ask the user for the number and leave the files alone.
+
+## 4. Determine the current state
+
+Do not assume a fresh project. Find out, and confirm with the user:
+
+- the current branch, and whether it is the stable branch or a version branch (`X.Y.Z-slug`);
+- the last released version: the latest tag `vX.Y.Z` on the stable branch, or the top of an existing changelog;
+- whether a cycle is already open: version branches not merged yet, and the phase each one is in (`developing`, already closed, already verified);
+- on a version branch, where it comes from (**From**) and why it exists (**Previous**).
+
+## 5. Create the files
 
 For each of `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md`, at the root or in the configured directory:
 
-- **Missing:** start from `assets/templates/`, filled with the confirmed version.
+- **Missing:** start from `assets/templates/`, filled with the state found in step 4. On a version branch, `STATUS.md` describes that branch's cycle (`status.md`), not the template's `idle`.
 - **Existing in another format:** propose an adaptation. Never rewrite released history without approval. A changelog only needs its headings and section names aligned.
 - **Existing in a different location than configured:** propose moving them, keeping their content.
 - **An older status or roadmap file elsewhere** (for example `docs/claude/status.md`): propose migrating its content and removing or pointing the old file.
@@ -46,14 +67,8 @@ Do not invent past deploys for `RELEASES.md`: start it empty unless the user pro
 
 Propose the files as separate items, to approve all at once or one by one.
 
-Seed `ROADMAP.md` with a `shipped` line for each version present in `CHANGELOG.md`, so that the mirror is complete from the start. Ask the user for the first intentions, or leave `[Unscheduled]` empty.
+Seed `ROADMAP.md` with a `shipped` line for each version present in `CHANGELOG.md`, so that the mirror is complete from the start. Mark an open cycle's version `in progress`. Ask the user for the first intentions, or leave `[Unscheduled]` empty.
 
-## 4. Point the instructions to the skill
+## 6. Report
 
-Propose a line in `AGENTS.md`/`CLAUDE.md` such as:
-
-> Version cycle, `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` are managed with the `project-cycle` skill.
-
-## 5. Report
-
-Summarize what was created, what was proposed and not applied, and the next step (usually `plan` or `start`).
+Summarize what was created, what was proposed and not applied, and the next step (usually `plan` or `start`, or the open cycle's next step).

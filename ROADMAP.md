@@ -5,17 +5,20 @@ Its mirror, with what was actually shipped, is [CHANGELOG.md](CHANGELOG.md).
 
 ## [1.0.0] - in progress
 ### Add
-- Skill core: router, modes and principles
-- References: cycle, versioning, changelog, roadmap, status, releases, sync, git, init
-- Templates for the four project files and the AGENTS.md snippet
-- Project files for this repository (dogfooding)
-- README with installation per agent (Claude, Codex, Gemini)
-- Install script with symlinks per agent - discarded: replaced by npx skills
-- Install via npx skills, with manual symlinks as fallback
-- License file and SKILL.md `license` field
-- Review and real-project test
+- Write the skill core: router, modes and principles
+- Write the references: cycle, versioning, changelog, roadmap, status, releases, sync, git, init
+- Provide templates for the four project files and the AGENTS.md snippet
+- Apply the skill to this repository (dogfooding)
+- Document installation per agent (Claude, Codex, Gemini) in the README
+- Provide an install script with symlinks per agent - discarded: replaced by npx skills
+- Support installation via npx skills, with manual symlinks as fallback
+- Add the MIT license and the SKILL.md `license` field
+- Apply the corrections from adversarial review 1 - spec: docs/reviews/2026-12-22-adversarial-review-1.md
+- Review the skill and test it on a real project
 
 ## [Unscheduled]
-- Claude Code plugin packaging
-- Evals for mode triggering
-- Example project with the four files filled in
+- Package as a Claude Code plugin
+- Add evals for mode triggering
+- Provide an example project with the four files filled in
+- Support monorepos with independently versioned projects (tag namespaces per project)
+- Support maintenance of older release lines

@@ -7,7 +7,7 @@
 - **Updated:** 2026-12-22
 
 ## Now
-- Final review of the whole skill
+- Nothing in progress: review 1 corrections applied
 
 ## Done in this cycle
 - Skill core: SKILL.md router with principles, configuration and modes
@@ -18,6 +18,9 @@
 - npx skills installation tested from the branch: Codex and Gemini via .agents/skills, Claude Code via symlink
 - STATUS.md redesigned as the handoff of the cycle: Now, Done, Decisions, Blockers, Next step, Previous
 - Always-on rule to propose STATUS.md updates after significant changes, in AGENTS.md and the snippet
+- Adversarial review completed: 34 findings (1 critical, 25 important, 8 minor), documented in [docs/reviews/2026-12-22-adversarial-review-1.md](docs/reviews/2026-12-22-adversarial-review-1.md)
+- Review 1 corrections applied: 32 of 34 findings fixed, decisions recorded in the review document
+- GEMINI.md bridge added; ROADMAP entries rewritten in the imperative
 
 ## Decisions
 - One skill with modes, in English, portable across agents: frontmatter with only standard fields
@@ -30,12 +33,17 @@
 - STATUS.md is the handoff of the cycle: per branch, accumulates during the cycle, reset on main at release
 - main stays at its initial commit until 1.0.0 is released
 - STATUS update proposals must not depend on the skill being loaded: the rule lives in AGENTS.md
+- Phases are idle, developing, closed, verified at <commit>, released, discarded; close is provisional until release
+- Verification replaces deploy for projects without environments, like this one; release checks the verified commit
+- Release writes final dates and `released` status in the branch before the merge, so the tag carries them
+- Scope for 1.0.0: one versioned project per repository, single release line
+- Review findings 19 (STATUS freshness) and 34 (context cost) left open on purpose; see the review document
 
 ## Blockers
 - None
 
 ## Next step
-- Review the whole skill, then test it on a real project (init on a WordPress plugin, for example)
+- Test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project

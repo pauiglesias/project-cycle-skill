@@ -7,12 +7,12 @@ The user asks to bring the project files up to date, for example "update the doc
 1. **Gather reality, read-only:**
    - the current branch, following the project's git rules;
    - the version in every version file;
-   - the latest tags;
-   - the top of each project file.
+   - every version tag on the stable branch, and the version branches not merged yet;
+   - the full list of versions and dates in `CHANGELOG.md` and in the `shipped` lines of `ROADMAP.md`, not only the latest ones.
 2. **Compare it with each file** and list what is outdated or missing:
    - **`STATUS.md`:** the header fields (version, phase, branch, from), and whether **Done**, **Decisions**, **Now** and **Next step** are enough for someone else to continue (`status.md`).
-   - **`CHANGELOG.md`:** a released version (a tag on `main`) without its block.
-   - **`ROADMAP.md`:** a shipped version not collapsed, a missing `shipped` line, an open branch whose version is not `in progress`.
+   - **`CHANGELOG.md`:** a released version (a tag on `main`) without its block; a block whose version has no tag.
+   - **`ROADMAP.md`:** a shipped version not collapsed, a `shipped` line missing or with a date different from the changelog's, an open branch whose version is not `in progress`.
    - **`RELEASES.md`:** a deploy the user mentions that has no row. You cannot detect deploys; ask.
 3. **Present one item per file**, in this order: `RELEASES.md`, `CHANGELOG.md`, `ROADMAP.md`, `STATUS.md`. Each item shows its proposed change. Files that are up to date are named as such.
 4. **Ask how to proceed:** all at once, or one by one. In one by one, for each file the user can:

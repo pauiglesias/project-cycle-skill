@@ -13,13 +13,18 @@ The project follows [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 - A minor bump resets patch to 0. A major bump resets minor and patch to 0.
 - When a version mixes kinds of change, the largest one decides.
-- If the work planned for a version turns out to need a larger increment (a planned minor that becomes breaking), tell the user and propose renumbering the version in the roadmap (`renumbered → X.Y.Z`).
+- If the work planned for a version turns out to need a larger increment (a planned minor that becomes breaking), tell the user and propose renumbering it (`cycle.md`, "Renumbering").
 
 ## Special cases
 
 - **`0.y.z`**: initial development. Anything may change. Breaking changes bump minor, not major.
 - **`1.0.0`**: the moment the project is declared stable and public. Propose it; never assume it.
-- **Pre-releases**: `1.0.0-alpha`, `1.0.0-beta`, `1.0.0-rc.1`. Use them only if the user asks. They go in the version files and in the tag, but the branch keeps the base version (`1.0.0-slug`).
+- **Pre-releases**: `1.0.0-alpha`, `1.0.0-beta`, `1.0.0-rc.1`. Use them only if the user asks. They do not reach `main`, which only holds stable versions:
+  - they live in the version branch, which keeps the base version in its name (`1.0.0-slug`);
+  - each prerelease sets the full version in the version files (`1.0.0-rc.1`), is verified like a release, and is tagged `v1.0.0-rc.1` on its verified commit in the branch (`git.md`), with a `RELEASES.md` row if it is published or deployed;
+  - successive prereleases (`-rc.2`…) continue in the same branch;
+  - the final version sets `1.0.0` in the version files and follows the normal close, verify and release steps;
+  - `CHANGELOG.md` and `ROADMAP.md` only record the final version.
 
 ## Vocabulary
 

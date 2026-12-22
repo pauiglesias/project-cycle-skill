@@ -4,12 +4,18 @@ An [Agent Skill](https://agentskills.io) that guides an AI coding agent through 
 
 It works with any agent that supports `SKILL.md` skills: Claude Code, Codex CLI, Gemini CLI and others.
 
+## Requirements and scope
+
+- **git**, with at least one commit on the stable branch (`main` by default, configurable), for the branch, merge and tag steps. Without git, the skill only maintains the four files.
+- **A version source**: the files where the version number lives (`package.json`, a plugin header…), or a `VERSION` file that `init` can create.
+- **One versioned project per repository, with a single release line.** Monorepos with independently versioned projects, and maintenance of older release lines, are not supported yet.
+
 ## The four project files
 
 | File | Time | Holds |
 |---|---|---|
 | `CHANGELOG.md` | past | What was shipped. Newest first, [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. |
-| `RELEASES.md` | past | Every manual deploy: date and time, version, environment, ref. |
+| `RELEASES.md` | past | Every manual deploy or publication that happened: date and time, version, environment, exact commit or tag. |
 | `STATUS.md` | present | The handoff of the current cycle: where it comes from and why, what is done, decisions, what's going on, next step. Enough to continue the project without exploring the code. |
 | `ROADMAP.md` | future | What is intended, nearest first. Entries are never moved or deleted, only marked. |
 
@@ -28,11 +34,11 @@ When a version ships, its roadmap block collapses to one line. Only the deviatio
 1. **plan**: the work is an entry in `ROADMAP.md` under a target version.
 2. **start**: create the branch `X.Y.Z-slug` from `main` and bump the version in every version file.
 3. **develop**: work and fix inside the branch.
-4. **close**: write the changelog, collapse the roadmap block and update the status.
-5. **deploy**: log each manual deploy in `RELEASES.md`.
-6. **release**: merge with `--no-ff` into `main` and create the annotated tag `vX.Y.Z`. The branch is kept.
+4. **close**: write the changelog, collapse the roadmap block and update the status. This is provisional until the release: the version can be reopened.
+5. **verify**: deploy to your environments (each deploy is logged in `RELEASES.md` with its exact commit), or, for projects that are not deployed, verify the version your own way. The verified commit is recorded.
+6. **release**: check that the branch is still the verified commit, write the final release date, merge with `--no-ff` into `main` and create the annotated tag `vX.Y.Z`. The branch is kept, marked as released. An interrupted release can be resumed.
 
-There are also `init` (set up a project), `status` (read-only report), `hotfix` and `sync` (review every file against reality) modes.
+There are also `init` (set up a project), `status` (read-only report), `hotfix`, `renumber` and `sync` (review every file against reality) modes. Prereleases (`-rc.N`) are tagged on the version branch and never reach `main`.
 
 The agent proposes each step and waits for your approval. When a step touches several files, you approve them all at once or one by one. The skill never commits or pushes on its own.
 
@@ -77,7 +83,7 @@ mkdir -p ~/.agents/skills
 ln -s "$PWD/skills/project-cycle" ~/.agents/skills/project-cycle
 ```
 
-Do not link the skill into both `~/.gemini/skills/` and `~/.agents/skills/`: Gemini CLI would find it twice.
+Do not link the skill into both `~/.gemini/skills/` and `~/.agents/skills/`: Gemini CLI gives `.agents/skills/` precedence, so one copy would silently shadow the other and you could end up running a version you did not expect.
 
 ### Check
 
@@ -87,34 +93,37 @@ Paths change between agent versions, so check that the skill is found: `/skills`
 
 Ask the agent to set up the project cycle, for example *"set up project-cycle in this project"*. The `init` mode does the following:
 
-- reads `AGENTS.md` / `CLAUDE.md`;
+- checks the git prerequisites and the stable branch;
+- reads `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`;
 - detects where the version lives (`package.json`, WordPress plugin header, `readme.txt`, `pyproject.toml`…);
 - proposes the missing configuration sections;
-- creates the four files.
+- determines the current state (last release, open cycles) and creates the four files from it.
 
-The configuration lives in the project's `AGENTS.md` (or `CLAUDE.md`), because some of these rules must be active even when the skill is not loaded. See [`skills/project-cycle/assets/agents-snippet.md`](skills/project-cycle/assets/agents-snippet.md):
+The configuration lives in the project's `AGENTS.md`, because some of these rules must be active even when the skill is not loaded. Agents that do not read `AGENTS.md` by default get a bridge file with the single line `@AGENTS.md`: `CLAUDE.md` for Claude Code, `GEMINI.md` for Gemini CLI. See [`skills/project-cycle/assets/agents-snippet.md`](skills/project-cycle/assets/agents-snippet.md):
 
 | Section | Purpose |
 |---|---|
 | `## Language` | Language of the project files. Default: English. Structural keywords stay in English. |
 | `## Version files` | Every place where the version number lives, kept in sync on each bump. |
-| `## Environments` | Optional. Deploy environments for `RELEASES.md`. |
+| `## Stable branch` | Optional. Default: `main`. |
+| `## Environments` | Optional. Deploy environments for `RELEASES.md`. Without it, versions are verified without deploys. |
 | `## Project files` | Optional. A directory for the four files instead of the root. |
+| `## Version cycle` | The pointer to the skill and the always-on rule to propose `STATUS.md` updates after significant changes. |
 | `## Git rules` | Optional, always-on git rules: commit policy, staging, history. Project rules override the skill's defaults. |
 
 ## Usage
 
 Just talk to the agent:
 
-- *"Where are we?"* → `status`
+- *"What is the state of the project?"* → `status`
 - *"Add CSV export to the roadmap for 1.3.0"* → `plan`
 - *"Start version 1.3.0"* → `start`
 - *"We're done, close the version"* → `close`
-- *"Deployed to production just now"* → `deploy`
+- *"Deployed to production just now"* or *"Tested, it works"* → `deploy` (verification)
 - *"Merge and tag it"* → `release`
 - *"Update the project files"* → `sync`
 
-You can also invoke the skill explicitly: `/project-cycle` in Claude Code, `$project-cycle` in Codex CLI.
+You can also invoke the skill explicitly: `/project-cycle` in Claude Code, `$project-cycle` in Codex CLI. Implicit activation depends on each agent and version: some recent Codex versions list skills by name only, so a vague request may not trigger it. When in doubt, invoke it explicitly.
 
 ## Repository layout
 

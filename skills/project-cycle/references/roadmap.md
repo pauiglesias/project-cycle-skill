@@ -49,7 +49,7 @@ These go in the block heading, after ` - `:
 |---|---|
 | `planned` | Intended, not started |
 | `in progress` | Its branch exists |
-| `shipped YYYY-MM-DD` | Released; same date as in `CHANGELOG.md` |
+| `shipped YYYY-MM-DD` | Closed and then released; same date as in `CHANGELOG.md`. Provisional until the release, which sets the final date. |
 | `discarded: <reason>` | Will not be done; the block stays |
 | `renumbered → X.Y.Z` | Its content continues under another version |
 
@@ -79,6 +79,7 @@ If a version was shipped without being planned (an urgent hotfix, say), insert i
 - **Schedule:** mark the entry `postponed → X.Y.Z` in `[Unscheduled]` and add it to the version block, creating the block if needed in its ordered position, with state `planned`.
 - **Retarget:** use `postponed → X.Y.Z` and add the entry to the destination.
 - **Discard:** use `discarded: <reason>`.
+- **Shipped blocks are history.** Never add, schedule or retarget entries into a `shipped` block. Correct one only when the user explicitly asks for a historical correction.
 - **Link a spec:** use ` - spec: <path>`. A spec can exist without a roadmap entry; it becomes intent only when it is added here.
 
 Always show the resulting lines before applying them.
