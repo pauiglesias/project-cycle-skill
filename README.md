@@ -29,7 +29,7 @@ STATUS.md      ● present
 ROADMAP.md     ↓ future   (top = nearest)
 ```
 
-When a version ships, its roadmap block keeps all its entries: only its state changes. Deviations and notes can be added to the entries at any time.
+When a version ships, its roadmap block keeps all its entries: only its state changes. Deviations and notes can be added to the entries at any time. Technical debt is a roadmap entry with a `debt:` mark that states its cost, and the changelog mentions it when it is solved.
 
 ## The cycle
 

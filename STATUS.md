@@ -26,6 +26,7 @@
 - init checks that git does not ignore the files it creates, a problem found while testing the skill on another machine
 - init and sync warn about project rules that conflict with the skill or come from an older version of it; the other modes warn only when a rule affects the current step
 - Always-on rules to propose closing the version when its work seems finished, and to propose roadmap entries for work the user leaves for later, in AGENTS.md and the snippet
+- Technical debt: `debt:` mark in the roadmap and in STATUS, reviewed at close and mentioned in the changelog when solved
 
 ## Decisions
 - One skill with modes, in English, portable across agents: frontmatter with only standard fields
@@ -33,6 +34,7 @@
 - The skill is a guide: as simple as possible and tolerant to mistakes. No rules for rare cases
 - ROADMAP is the intention and stays faithful to it: a shipped version keeps all its entries, with optional marks and notes. It is independent from CHANGELOG (replaces the earlier mirror and collapse)
 - The reasons behind decisions go in the changelog entry when they matter to understand the change, and in the roadmap for what was postponed or discarded. A separate DECISIONS.md was considered and rejected: one more file to maintain for little gain
+- Technical debt has no file or section of its own: it is a roadmap entry with a concrete cost, proposed by the user or the agent. Solving it is told in the changelog and does not change the roadmap
 - Hybrid git: the cycle's operations live in the skill, always-on git rules in AGENTS.md
 - Every step lists affected files separately: approve all at once or one by one
 - Version lives in SKILL.md `metadata.version`

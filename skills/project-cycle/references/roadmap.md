@@ -34,6 +34,7 @@ ROADMAP.md     ↓ future   (top = nearest, going down = further away)
 
 ## [Unscheduled]
 - Multi-language UI
+- Replace the hand-made CSV parser - debt: fails with files over 10 MB
 - Public API - discarded: out of scope
 ```
 
@@ -65,6 +66,16 @@ These go at the end of an entry, after ` - `. They are optional and can be added
 | `postponed → X.Y.Z` | Moved to another version, or `→ Unscheduled`. Also add the entry to the destination block. |
 | `discarded: <reason>` | Will not be done. Always give a reason, even a short one. |
 | `note: <text>` | A short remark, such as how the result differed from the intention |
+| `debt: <cost>` | Technical debt: what fails, slows down or gets blocked until it is solved. It goes before any other mark, and is copied with the entry when it moves to another version. |
+
+## Technical debt
+
+Debt is an entry like any other, with the `debt:` mark. It normally starts in `[Unscheduled]` and is scheduled into a version like the rest.
+
+- **Who proposes it:** the user or the agent. The agent proposes it when it takes a shortcut itself, or when it finds existing debt that affects the task at hand. It does not go looking for more. As always, it is written after approval.
+- **Only with a concrete cost.** If nobody can say what it causes, it is not debt: do not add it.
+- **When it is solved**, the changelog says so (`changelog.md`). The roadmap entry is not removed or changed. If it was solved while still in `[Unscheduled]`, the user may want a `note: solved in X.Y.Z`, so that it does not look pending: offer it once, it is optional.
+- **"What technical debt do we have?"**: list the `debt:` entries that are still pending, leaving out the discarded ones and those the changelog says were solved.
 
 ## When a version closes
 
@@ -76,7 +87,7 @@ Do not add entries for work that was done without being planned. A version that 
 
 ## Planning operations (mode `plan`)
 
-- **Add an idea:** append it to `[Unscheduled]`, unless the user gives a target version. Propose it also when the user mentions work for later in passing. Do not add ideas of your own.
+- **Add an idea:** append it to `[Unscheduled]`, unless the user gives a target version. Propose it also when the user mentions work for later in passing. Do not add ideas of your own, except technical debt (see above).
 - **Schedule:** mark the entry `postponed → X.Y.Z` in `[Unscheduled]` and add it to the version block, creating the block if needed in its ordered position, with state `planned`.
 - **Retarget:** use `postponed → X.Y.Z` and add the entry to the destination.
 - **Discard:** use `discarded: <reason>`.

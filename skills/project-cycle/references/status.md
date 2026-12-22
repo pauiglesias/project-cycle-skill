@@ -86,6 +86,7 @@ The agent keeps the file current whenever there is a significant change; it does
 
 - when a task is finished: add it to **Done** and refresh **Now** and **Next step**;
 - when the user decides or abandons something: add it to **Decisions**;
+- when technical debt is taken on or found: add it to **Decisions** with the same mark as in the roadmap (`CSV parser made by hand - debt: fails with files over 10 MB`). At `close` it is mentioned in the changelog if solved, or proposed for the roadmap if still pending;
 - when a blocker appears or disappears;
 - when the user is about to stop, switch branch or hand over, if anything is not yet written down.
 

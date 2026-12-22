@@ -39,8 +39,8 @@ Keep `STATUS.md` current as work progresses: add finished tasks, decisions and b
 
 Propose it once development and testing are finished. The three edits below are separate items, to approve all at once or one by one.
 
-1. Write the `CHANGELOG.md` entry from what was actually done, starting from **Done in this cycle** in `STATUS.md` (`changelog.md`). Its date is provisional until release.
-2. Mark the version `shipped` in the heading of its `ROADMAP.md` block, if it has one, keeping all its entries. Offer to mark those that were not done (`roadmap.md`).
+1. Write the `CHANGELOG.md` entry from what was actually done, starting from **Done in this cycle** in `STATUS.md`, and mention any technical debt from the roadmap or from `STATUS.md` that was solved (`changelog.md`). Its date is provisional until release.
+2. Mark the version `shipped` in the heading of its `ROADMAP.md` block, if it has one, keeping all its entries. Offer to mark those that were not done. If **Decisions** in `STATUS.md` holds `debt:` entries that are still pending and are not in the roadmap, propose adding them to `[Unscheduled]`, because `STATUS.md` is reset at release (`roadmap.md`).
 3. Update `STATUS.md`: phase `closed`, next step: verification.
 
 Set the phase to `closed` only once the changelog edit is applied. If the user skips it, keep the phase `developing` and add the pending edit to **Blockers**, so that the next session does not continue from an incomplete close.

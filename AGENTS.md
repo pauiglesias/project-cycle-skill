@@ -22,7 +22,7 @@ Phase changes, resetting `STATUS.md` and any edit to the other project files sti
 
 When the work planned for the version seems finished and tested, propose closing it with the skill, which writes the changelog.
 
-When the user mentions work for later, outside the current version, propose adding it to `ROADMAP.md`: under `[Unscheduled]`, or under a version if they name one. Do not add ideas of your own.
+When the user mentions work for later, outside the current version, propose adding it to `ROADMAP.md`: under `[Unscheduled]`, or under a version if they name one. Do not add ideas of your own, except technical debt: if you take a shortcut, or find debt that affects the task, propose it with its cost (`- <entry> - debt: <what it causes>`).
 
 ## Git rules
 
