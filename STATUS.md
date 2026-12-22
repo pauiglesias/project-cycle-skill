@@ -7,7 +7,7 @@
 - **Updated:** 2026-12-22
 
 ## Now
-- Preparing the test on real projects, planned in [docs/specs/real-project-test.md](docs/specs/real-project-test.md)
+- Trying the skill in real use on another machine, installed from GitHub: the problems found there are fixed here. It is not yet the formal test planned in [docs/specs/real-project-test.md](docs/specs/real-project-test.md)
 
 ## Done in this cycle
 - Skill core: SKILL.md router with principles, configuration and modes
@@ -60,6 +60,7 @@
 - None
 
 ## Next step
+- On the other machine, update the skill, open a new session and ask to sync the project files: it should detect the outdated "Version cycle" and "Language" sections of AGENTS.md (proposed)
 - Choose the existing project (ideally a WordPress plugin), link the skill, clone the project and run test 1 of the spec; then test 2, on a new project. Context cost (finding 34 of review 1) is measured there
 
 ## Previous
