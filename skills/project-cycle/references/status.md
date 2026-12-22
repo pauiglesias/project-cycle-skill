@@ -73,7 +73,7 @@ Judge every update against this rule. If a newcomer could not continue the work 
 - **Done in this cycle:** what is finished in this branch, from the user's point of view. At `close`, this is the raw material for the `CHANGELOG.md` entry.
 - **Decisions:** what was decided in this cycle and why, one line each. Include what was tried and abandoned when it explains the direction taken.
 - **Blockers:** what prevents progress, or `None`.
-- **Next step:** the concrete next action, so that whoever continues knows where to start.
+- **Next step:** the concrete next action, so that whoever continues knows where to start. It is either the next step of the cycle, something the user has decided, or a suggestion of the agent. A suggestion ends with `(proposed)`, until the user accepts it: `Test with real data (proposed)`.
 - **Previous:** where this cycle comes from and why it exists, in two to four lines: what there was before, what need or problem led to this version, and the direction chosen. **From** says where the branch was created; **Previous** says why. It is the last section: context to read once, after the current state. Written at `start`, from the roadmap entry, its spec or the user's words, and kept for the whole cycle. In an alternative attempt, also say why the previous attempt did not work.
 
 All prose goes in the project language.
@@ -90,7 +90,7 @@ The agent keeps the file current whenever there is a significant change; it does
 - when a blocker appears or disappears;
 - when the user is about to stop, switch branch or hand over, if anything is not yet written down.
 
-**Always tell the user.** Right after the edit, say that `STATUS.md` has changed and what was added, changed or removed, in a line or two. Write only what has happened or what the user has decided, never your own suggestions. If the user disagrees, correct it. This does not include committing.
+**Always tell the user.** Right after the edit, say that `STATUS.md` has changed and what was added, changed or removed, in a line or two. Write only what has happened or what the user has decided, never your own suggestions. The one exception is **Next step**: you may suggest one, marked `(proposed)`, and say in the notice that it is your suggestion. Never replace a next step the user has decided with your own while it is still pending. If the user disagrees, correct it. This does not include committing.
 
 **With approval**, showing the change first:
 

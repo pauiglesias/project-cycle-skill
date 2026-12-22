@@ -42,6 +42,7 @@
 - STATUS.md is the handoff of the cycle: per branch, accumulates during the cycle, reset on main at release
 - main stays at its initial commit until 1.0.0 is released
 - During development the agent updates STATUS.md without asking, and always tells the user what changed. Phase changes, the reset and the other project files still need approval
+- Next step in STATUS.md may be a suggestion of the agent, marked `(proposed)` until the user accepts it. The skill sets the steps of the cycle, not the order of the tasks within developing
 - STATUS updates must not depend on the skill being loaded: the rule lives in AGENTS.md
 - Phases are idle, developing, closed, verified at <commit>, released, discarded; close is provisional until release
 - Verification replaces deploy for projects without environments, like this one; release checks the verified commit
