@@ -1,6 +1,6 @@
 # CHANGELOG.md
 
-The past: what was shipped, newest first. Format based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), mirrored by `ROADMAP.md` (see `roadmap.md`).
+The past: what was shipped, newest first. Format based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). It is independent from `ROADMAP.md`, which holds the intention (`roadmap.md`).
 
 ## Structure
 
@@ -30,8 +30,4 @@ The past: what was shipped, newest first. Format based on [Keep a Changelog 1.1.
 
 ## When to write
 
-Only in the `close` step of the cycle, or when the user asks. Write it from what was actually done in the branch, not from the roadmap's intention. The two may differ, and that difference is information.
-
-## Mirror check
-
-Every version in `CHANGELOG.md` must have a `shipped` line in `ROADMAP.md` with the same date, and every `shipped` line must have its changelog block. When writing an entry, propose the matching roadmap change in the same step. `sync` checks the full list of versions, not only the latest.
+Only in the `close` step of the cycle, or when the user asks. Write it from what was actually done in the branch, not from the roadmap's intention. The two may differ, and neither is changed to match the other.

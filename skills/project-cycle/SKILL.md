@@ -18,7 +18,7 @@ An assisted, step-by-step protocol to develop, close, verify and release version
 | `STATUS.md` | present | accumulating during the cycle, reset at release | the handoff of the current cycle: enough to continue the project |
 | `ROADMAP.md` | future | marking in place | what is intended (the intent) |
 
-`CHANGELOG.md` and `ROADMAP.md` are two sides of the same coin: same structure, same section names and same version order. Only the tense and the reading direction change. `RELEASES.md` is independent: logging a deploy or publication never changes the changelog or the roadmap.
+`CHANGELOG.md` and `ROADMAP.md` share a similar format, but they are independent: the roadmap stays faithful to what was intended, also after a version ships, and the changelog tells what was done. `RELEASES.md` is independent too: logging a deploy or publication never changes the changelog or the roadmap.
 
 The `release` mode is local: it finalizes the documents, merges and tags. Pushing, publishing to a registry or creating a Release in GitHub, GitLab or similar is a separate action: do it only if the user explicitly asks. `RELEASES.md` is not a copy of the platform's Releases.
 
@@ -42,7 +42,7 @@ Look for these sections in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`:
 | Section | Required | Default when absent |
 |---|---|---|
 | **Version files**: every place where the version number lives (`package.json`, a WordPress plugin header, `readme.txt` `Stable tag:`, a PHP constant, a `VERSION` file…), all updated together | for `start`, `release`, `renumber` | none: propose it before those modes (`references/init.md`) |
-| **Language**: the language of the prose in the project files. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English, which keeps the files mirrored and parseable | no | English |
+| **Language**: the language of the prose in the project files. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English, which keeps the files consistent and parseable | no | English |
 | **Stable branch** | no | `main` |
 | **Environments**: deploy environments, such as `staging` and `production` | no | none: versions are verified without deploys |
 | **Project files**: a directory, relative to the project root, where the project files live together, such as `docs/project/` | no | the root |

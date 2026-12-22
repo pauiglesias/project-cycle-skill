@@ -26,7 +26,7 @@ The work exists as an item in `ROADMAP.md` under a target version. A spec in `do
 1. Confirm the version number with the user (`versioning.md`). It is normally the first `planned` version in the roadmap. Check that it is free: no tag `vX.Y.Z` and no other branch `X.Y.Z-*` apart from this cycle's own attempts.
 2. Create the branch `X.Y.Z-slug` from `main` (`git.md`).
 3. Bump the version in **every** file listed under "Version files" in the project instructions. Show the list of edits before applying them.
-4. Mark the version `in progress` in `ROADMAP.md`.
+4. Mark the version `in progress` in `ROADMAP.md`, if it has a block there.
 5. Start the branch's `STATUS.md` for the new cycle (`status.md`): version `X.Y.Z (unreleased)`, phase `developing`, branch, **From** (`main at vX.Y.Z`), **Previous** (why this cycle exists, asking the user if the roadmap and specs do not say it), empty **Done** and **Decisions**.
 
 ### 3. Develop and test
@@ -40,12 +40,12 @@ Keep `STATUS.md` current as work progresses: propose adding finished tasks, deci
 Propose it once development and testing are finished. The three edits below are separate items, to approve all at once or one by one.
 
 1. Write the `CHANGELOG.md` entry from what was actually done, starting from **Done in this cycle** in `STATUS.md` (`changelog.md`). Its date is provisional until release.
-2. Collapse the version in `ROADMAP.md` to its `shipped` line, keeping only the deviations (`roadmap.md`). Its date is provisional too.
+2. Mark the version `shipped` in the heading of its `ROADMAP.md` block, if it has one, keeping all its entries. Offer to mark those that were not done (`roadmap.md`).
 3. Update `STATUS.md`: phase `closed`, next step: verification.
 
-Set the phase to `closed` only once the changelog and roadmap edits are applied. If the user skips one, keep the phase `developing` and add the pending edit to **Blockers**, so that the next session does not continue from an incomplete close.
+Set the phase to `closed` only once the changelog edit is applied. If the user skips it, keep the phase `developing` and add the pending edit to **Blockers**, so that the next session does not continue from an incomplete close.
 
-**Close is provisional.** Until the release, everything written at close lives only in the branch. If verification fails or more work is needed, **reopen**: propose phase `developing`, edit the changelog block and the roadmap line in place, and note the reopening in **Decisions**. If the version is abandoned, mark it `discarded: <reason>` in `ROADMAP.md`, remove its changelog block, and set the branch's phase to `discarded`.
+**Close is provisional.** Until the release, everything written at close lives only in the branch. If verification fails or more work is needed, **reopen**: propose phase `developing`, edit the changelog block in place, set the roadmap block back to `in progress`, and note the reopening in **Decisions**. If the version is abandoned, mark it `discarded: <reason>` in `ROADMAP.md`, remove its changelog block, and set the branch's phase to `discarded`.
 
 ### 5. Verify (mode `deploy`)
 
@@ -70,7 +70,7 @@ Propose it only in phase `verified`. Every sub-step first checks whether it is a
    - if another version branch with a lower number is still open, warn: releases go in ascending order;
    - in projects with environments, ask once whether any deploy of this version is missing from `RELEASES.md`. If not, write nothing.
 2. **Finalize in the branch**, so that the tag carries final documents. Separate items:
-   - the release date in the `CHANGELOG.md` heading and in the `ROADMAP.md` `shipped` line;
+   - the release date in the `CHANGELOG.md` heading;
    - `STATUS.md`: version `X.Y.Z (released YYYY-MM-DD)`, phase `released`.
 
    These edits must be committed before the merge. Say so and wait, following the project's commit rules.
@@ -82,7 +82,7 @@ Propose it only in phase `verified`. Every sub-step first checks whether it is a
 ## Hotfixes
 
 - **A bug in the version being developed:** fix it in the open branch. No new version, no extra step.
-- **An urgent bug in production while nothing else is open:** it is a normal cycle with a patch bump (`X.Y.Z+1-slug` from `main`). If the roadmap has no block for that version, insert one in its ordered position.
+- **An urgent bug in production while nothing else is open:** it is a normal cycle with a patch bump (`X.Y.Z+1-slug` from `main`). It does not need a block in the roadmap.
 - **An urgent bug in production while another version branch is open:**
   1. Run the patch cycle from `main` as above, through release. The hotfix takes the next free version number.
   2. Then propose merging `main` into the open branch so that it carries the fix (conflicts: `git.md`). Note the merge in its **Decisions**.
@@ -95,7 +95,7 @@ When an open version must change its number (a planned minor turns out to break 
 1. In the current branch, propose `STATUS.md` phase `discarded` with the decision `Renumbered → X'.Y'.Z'`. It must be committed before the next step; say so and wait.
 2. Create the branch `X'.Y'.Z'-slug` from the current branch (`git.md`). The old branch is kept.
 3. Bump the version in every version file.
-4. In `ROADMAP.md`, mark the old block `renumbered → X'.Y'.Z'` and add the new block, with the pending entries, in its ordered position.
+4. In `ROADMAP.md`, if the version has a block, mark it `renumbered → X'.Y'.Z'`, keeping its entries, and add the new block, with the pending entries, in its ordered position.
 5. In the new branch's `STATUS.md`: the new version, the phase it had before renumbering, **From** `renumbered from X.Y.Z-slug`. Keep **Done**, **Decisions** and **Previous**, and add the renumbering to **Decisions**.
 
 ## Several open version branches

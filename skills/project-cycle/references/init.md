@@ -68,7 +68,7 @@ Do not invent past deploys or publications for `RELEASES.md`: start it empty unl
 
 Propose the files as separate items, to approve all at once or one by one.
 
-Seed `ROADMAP.md` with a `shipped` line for each version present in `CHANGELOG.md`, so that the mirror is complete from the start. Mark an open cycle's version `in progress`. Ask the user for the first intentions, or leave `[Unscheduled]` empty.
+`ROADMAP.md` starts from the present: do not add blocks for versions already released, since their intention was not recorded. If a cycle is open, add its version as `in progress`, with the entries the user confirms were intended. Ask the user for the first intentions, or leave `[Unscheduled]` empty.
 
 ## 6. Check that git does not ignore them
 

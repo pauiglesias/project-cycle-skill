@@ -29,7 +29,7 @@
 - One skill with modes, in English, portable across agents: frontmatter with only standard fields
 - Project files: CHANGELOG (past), STATUS (present) and ROADMAP (future) are the core; RELEASES (deploys and publications) is an optional, simple log
 - The skill is a guide: as simple as possible and tolerant to mistakes. No rules for rare cases
-- CHANGELOG and ROADMAP mirrored; roadmap entries are marked in place, never moved or deleted
+- ROADMAP is the intention and stays faithful to it: a shipped version keeps all its entries, with optional marks and notes. It is independent from CHANGELOG (replaces the earlier mirror and collapse)
 - Hybrid git: the cycle's operations live in the skill, always-on git rules in AGENTS.md
 - Every step lists affected files separately: approve all at once or one by one
 - Version lives in SKILL.md `metadata.version`

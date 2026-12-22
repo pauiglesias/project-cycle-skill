@@ -1,7 +1,7 @@
 # Roadmap
 
 What this project intends to do, nearest first. Entries are never moved or deleted, only marked.
-Its mirror, with what was actually shipped, is [CHANGELOG.md](CHANGELOG.md).
+What was actually shipped is in [CHANGELOG.md](CHANGELOG.md).
 
 ## [1.0.0] - in progress
 ### Add

@@ -16,7 +16,7 @@ Judge every update against this rule. If a newcomer could not continue the work 
 
 - It describes **the current cycle**, not the whole project. It accumulates during the cycle and is reset when the cycle ends (see "On `main`" below).
 - History before the cycle lives in `CHANGELOG.md`, intention in `ROADMAP.md`, deploys and publications in `RELEASES.md`. Do not copy them.
-- **No contract with `ROADMAP.md`.** A cycle can drift from the plan: unplanned work, blockers, changes of direction. `STATUS.md` records what actually happens in the branch and is never kept in sync with the roadmap. Coherence is required only for closed versions, between `CHANGELOG.md` and the `shipped` lines of `ROADMAP.md` (`changelog.md`).
+- **No contract with `ROADMAP.md`.** A cycle can drift from the plan: unplanned work, blockers, changes of direction. `STATUS.md` records what actually happens in the branch and is never kept in sync with the roadmap.
 - **Lightweight**: one line per item, schematic, grouped when possible. The whole file should be readable in about a minute.
 
 ## Structure
@@ -61,7 +61,7 @@ Judge every update against this rule. If a newcomer could not continue the work 
   |---|---|
   | `idle` | The stable branch. Version branches may be open elsewhere: `status` lists them |
   | `developing` | Work is ongoing in this version branch |
-  | `closed` | Changelog and roadmap written (provisional), waiting for verification |
+  | `closed` | Changelog written (provisional), waiting for verification |
   | `verified at <short commit>` | Deployed where applicable and confirmed working; that commit is what the release tags |
   | `released` | Historical: this branch was merged and tagged. The cycle is over |
   | `discarded` | Historical: this attempt was abandoned or renumbered; the reason is in **Decisions** |

@@ -19,7 +19,7 @@ It works with any agent that supports `SKILL.md` skills: Claude Code, Codex CLI,
 | `STATUS.md` | present | The handoff of the current cycle: where it comes from and why, what is done, decisions, what's going on, next step. Enough to continue the project without exploring the code. |
 | `ROADMAP.md` | future | What is intended, nearest first. Entries are never moved or deleted, only marked. |
 
-`CHANGELOG.md` and `ROADMAP.md` are two sides of the same coin: same version blocks, same sections (`Added`/`Add`, `Fixed`/`Fix`…). Only the tense and the reading direction change.
+`CHANGELOG.md` and `ROADMAP.md` share a similar format (`Added`/`Add`, `Fixed`/`Fix`…), but they are independent: one tells what was done, the other what was intended.
 
 `RELEASES.md` is a simple log, and the least important of the four. It is not a copy of the Releases of GitHub, GitLab or similar platforms, and the skill does not create them. To do without it, add this line to the project's `AGENTS.md` or `CLAUDE.md`, and the agent will not ask about it: "Do not use `RELEASES.md` in this project."
 
@@ -29,14 +29,14 @@ STATUS.md      ● present
 ROADMAP.md     ↓ future   (top = nearest)
 ```
 
-When a version ships, its roadmap block collapses to one line. Only the deviations stay, that is, what was postponed or discarded. The roadmap keeps what the changelog cannot tell.
+When a version ships, its roadmap block keeps all its entries: only its state changes. Deviations and notes can be added to the entries at any time.
 
 ## The cycle
 
 1. **plan**: the work is an entry in `ROADMAP.md` under a target version.
 2. **start**: create the branch `X.Y.Z-slug` from `main` and bump the version in every version file.
 3. **develop**: work and fix inside the branch.
-4. **close**: write the changelog, collapse the roadmap block and update the status. This is provisional until the release: the version can be reopened.
+4. **close**: write the changelog, mark the version as shipped in the roadmap and update the status. This is provisional until the release: the version can be reopened.
 5. **verify**: deploy to your environments (each deploy is logged in `RELEASES.md` with its exact commit), or verify the version your own way. The verified commit is recorded.
 6. **release**: check that the branch is still the verified commit, write the final release date, merge with `--no-ff` into `main` and create the annotated tag `vX.Y.Z`. The branch is kept, marked as released. An interrupted release can be resumed.
 
