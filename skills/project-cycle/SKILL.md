@@ -42,7 +42,7 @@ Look for these sections in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`:
 | Section | Required | Default when absent |
 |---|---|---|
 | **Version files**: every place where the version number lives (`package.json`, a WordPress plugin header, `readme.txt` `Stable tag:`, a PHP constant, a `VERSION` file…), all updated together | for `start`, `release`, `renumber` | none: propose it before those modes (`references/init.md`) |
-| **Language**: the language of the prose in the project files. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English, which keeps the files consistent and parseable | no | English |
+| **Language**: the language of the prose in the project files. Structural keywords (section names, states, phases, environments, headings, table headers, and marks such as `postponed`, `discarded`, `note`, `debt` or `(proposed)`) stay in English, which keeps the files consistent and parseable | no | English |
 | **Stable branch** | no | `main` |
 | **Environments**: deploy environments, such as `staging` and `production` | no | none: versions are verified without deploys |
 | **Project files**: a directory, relative to the project root, where the project files live together, such as `docs/project/` | no | the root |

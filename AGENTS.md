@@ -4,7 +4,7 @@ Instructions for agents working in this repository: the `project-cycle` skill, i
 
 ## Language
 
-Write the project files (`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `RELEASES.md`) and the skill itself in English. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English.
+Write the project files (`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `RELEASES.md`) and the skill itself in English. Structural keywords (section names, states, phases, environments, headings, table headers, and marks such as `postponed`, `discarded`, `note`, `debt` or `(proposed)`) stay in English.
 
 ## Version files
 

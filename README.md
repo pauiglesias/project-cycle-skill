@@ -106,7 +106,7 @@ The configuration lives in the project's `AGENTS.md`, because some of these rule
 
 | Section | Purpose |
 |---|---|
-| `## Language` | Language of the project files. Default: English. Structural keywords stay in English. |
+| `## Language` | Language of the project files. Default: English. Structural keywords and marks stay in English. |
 | `## Version files` | Every place where the version number lives, kept in sync on each bump. |
 | `## Stable branch` | Optional. Default: `main`. |
 | `## Environments` | Optional. Deploy environments for `RELEASES.md`. Without it, versions are verified without deploys. |

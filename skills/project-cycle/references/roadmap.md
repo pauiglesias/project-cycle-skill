@@ -59,7 +59,7 @@ These go in the block heading, after ` - `:
 
 ## Item marks
 
-These go at the end of an entry, after ` - `. They are optional and can be added at any time, also after the version ships. An entry without a mark is simply what was intended: in a `shipped` block it does not claim that it was done.
+These go at the end of an entry, after ` - `. They are optional and can be added at any time, also after the version ships. An entry without a mark is simply what was intended: in a `shipped` block it does not claim that it was done. The marks stay in English; the text after them goes in the project language (`debt: falla con archivos de más de 10 MB`).
 
 | Mark | Meaning |
 |---|---|

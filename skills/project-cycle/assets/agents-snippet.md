@@ -14,7 +14,7 @@ pointing to it, with this single line:
 
 ## Language
 
-Write the project files (`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `RELEASES.md`) in <English>. Structural keywords (section names, states, phases, environments, headings, table headers) stay in English.
+Write the project files (`STATUS.md`, `CHANGELOG.md`, `ROADMAP.md`, `RELEASES.md`) in <English>. Structural keywords (section names, states, phases, environments, headings, table headers, and marks such as `postponed`, `discarded`, `note`, `debt` or `(proposed)`) stay in English.
 
 ## Version files
 
