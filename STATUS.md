@@ -7,7 +7,7 @@
 - **Updated:** 2026-12-22
 
 ## Now
-- Nothing in progress: the skill is ready to be tested on a real project
+- Preparing the test on real projects, planned in [docs/specs/real-project-test.md](docs/specs/real-project-test.md)
 
 ## Done in this cycle
 - Skill core: SKILL.md router with principles, configuration and modes
@@ -44,13 +44,14 @@
 - RELEASES.md is turned off with one line in the project instructions, and then the agent never asks about it. It is not a copy of the platform's Releases
 - A version released without a deploy gets no row in RELEASES.md: the agent asks once, before the merge, whether a deploy is missing from the log
 - The release mode is local (documents, merge, tag): pushing or publishing is a separate action, only on explicit request
-- Projects installed from their repository log the publication as `repository`, not `github`, which would read as a GitHub Release.
+- Projects installed from their repository log the publication as `repository`, not `github`, which would read as a GitHub Release
+- Tests use a symlink to the skill, not a copy, and a clone without remote of the existing project
 
 ## Blockers
 - None
 
 ## Next step
-- Test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34 of review 1)
+- Choose the existing project (ideally a WordPress plugin), link the skill, clone the project and run test 1 of the spec; then test 2, on a new project. Context cost (finding 34 of review 1) is measured there
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project
