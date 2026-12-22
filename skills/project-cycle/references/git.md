@@ -26,6 +26,10 @@ Before `switch`, `merge` or `tag`:
 2. **Right branch.** The branch to merge is the one the user chose, not a discarded alternative (`-2`, `-3`…). Name it explicitly when asking for approval.
 3. **Right place for the tag.** The tag goes on the merge commit in `main`, right after the merge.
 
+Before any branch switch, even outside these steps: if `STATUS.md` has uncommitted changes, warn the user that they will not stay with their branch. Do not commit on your own.
+
+In merge conflicts on the project files, the current branch's `STATUS.md` wins. At release, the version branch's `STATUS.md` wins over `main`'s.
+
 ## Never, unless the user explicitly asks
 
 - Commit on your own. If a step leaves changes uncommitted (version bump, changelog), say so and wait. If the project's rules allow proposing commits, you may propose one.

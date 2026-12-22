@@ -10,7 +10,7 @@ It works with any agent that supports `SKILL.md` skills: Claude Code, Codex CLI,
 |---|---|---|
 | `CHANGELOG.md` | past | What was shipped. Newest first, [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. |
 | `RELEASES.md` | past | Every manual deploy: date and time, version, environment, ref. |
-| `STATUS.md` | present | A snapshot: phase, branch, target version, what's going on, next step. |
+| `STATUS.md` | present | The handoff of the current cycle: where it comes from and why, what is done, decisions, what's going on, next step. Enough to continue the project without exploring the code. |
 | `ROADMAP.md` | future | What is intended, nearest first. Entries are never moved or deleted, only marked. |
 
 `CHANGELOG.md` and `ROADMAP.md` are two sides of the same coin: same version blocks, same sections (`Added`/`Add`, `Fixed`/`Fix`…). Only the tense and the reading direction change.

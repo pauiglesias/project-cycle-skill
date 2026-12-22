@@ -14,13 +14,14 @@ An assisted, step-by-step protocol to develop, close, deploy and release version
 |---|---|---|---|
 | `CHANGELOG.md` | past | prepending a version block | what was shipped (the fact) |
 | `RELEASES.md` | past | prepending a row | every manual deploy: when, what, where |
-| `STATUS.md` | present | overwriting (snapshot) | where the project is right now |
+| `STATUS.md` | present | accumulating during the cycle, reset at release | the handoff of the current cycle: enough to continue the project |
 | `ROADMAP.md` | future | marking in place | what is intended (the intent) |
 
 `CHANGELOG.md` and `ROADMAP.md` are two sides of the same coin: same structure, same section names and same version order. Only the tense and the reading direction change. `RELEASES.md` is independent: logging a deploy never changes the changelog or the roadmap.
 
 ## Principles
 
+- **`STATUS.md` answers "what is the state of the project?".** Alone, without history or code exploration, it must let anyone (the user, another person, another agent) continue the current cycle with a clear direction. Each branch carries its own. Keep it complete by proposing updates as work progresses (`references/status.md`).
 - **You guide, the user decides.** At any moment, say which step of the cycle the project is in and propose the next one. The user does not need to remember the protocol.
 - **One step, one approval.** Proposing is not executing. Before each step, explain what you will do and wait for explicit approval. Approval of one step does not carry over to the next.
 - **All at once or one by one.** When a step touches several project files, list each affected file with its proposed change. The user approves them all together or goes file by file, approving, editing or skipping each one. A skipped file stays pending: mention it again at the next step or in `status`.
@@ -47,7 +48,7 @@ Infer the mode from the request. If unclear, read `STATUS.md` and propose the na
 | Mode | When | Read before acting |
 |---|---|---|
 | `init` | Setting up the files or the configuration in a project | `references/init.md` |
-| `status` | "Where are we?", "what's next?" (read-only) | `references/status.md` |
+| `status` | "What is the state of the project?", "where are we?", "what's next?" (read-only) | `references/status.md` |
 | `plan` | Add, retarget, postpone or discard roadmap items | `references/roadmap.md` |
 | `start` | Begin a version: branch and version bump | `references/cycle.md`, `references/versioning.md`, `references/git.md` |
 | `close` | Development and testing done: write the changelog, update the roadmap and status | `references/cycle.md`, `references/changelog.md`, `references/roadmap.md`, `references/status.md` |
