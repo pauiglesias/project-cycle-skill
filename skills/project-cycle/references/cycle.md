@@ -33,7 +33,7 @@ The work exists as an item in `ROADMAP.md` under a target version. A spec in `do
 
 Work happens in the version branch. Fixes found during the cycle are made **in this same branch**, never on `main`, and they do not change the version number.
 
-Keep `STATUS.md` current as work progresses: propose adding finished tasks, decisions and blockers at natural points (`status.md`).
+Keep `STATUS.md` current as work progresses: add finished tasks, decisions and blockers at natural points, without asking but always telling the user what changed (`status.md`).
 
 ### 4. Close (mode `close`)
 

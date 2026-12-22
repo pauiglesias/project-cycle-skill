@@ -78,19 +78,24 @@ Judge every update against this rule. If a newcomer could not continue the work 
 
 All prose goes in the project language.
 
-## When to propose updates
+## When to update it
 
-The agent proposes updates whenever there is a significant change; it does not wait to be asked. A change is significant when, without it, `STATUS.md` would no longer let someone else continue the cycle: something finished, decided, abandoned, blocked or unblocked, or a new direction. Typo fixes, small refactors and intermediate steps of a task are not significant.
+The agent keeps the file current whenever there is a significant change; it does not wait to be asked. A change is significant when, without it, `STATUS.md` would no longer let someone else continue the cycle: something finished, decided, abandoned, blocked or unblocked, or a new direction. Typo fixes, small refactors and intermediate steps of a task are not significant.
 
-Propose updates at natural points, grouping what is pending into one proposal:
+**Without asking**, in a version branch in phase `developing`, at natural points and grouping what is pending into one edit:
 
-- at every phase change of the cycle (start, close, verification, release, discard, renumber);
 - when a task is finished: add it to **Done** and refresh **Now** and **Next step**;
-- when something is decided or abandoned: add it to **Decisions**;
+- when the user decides or abandons something: add it to **Decisions**;
 - when a blocker appears or disappears;
 - when the user is about to stop, switch branch or hand over, if anything is not yet written down.
 
-As always, show the change and apply it only after approval.
+**Always tell the user.** Right after the edit, say that `STATUS.md` has changed and what was added, changed or removed, in a line or two. Write only what has happened or what the user has decided, never your own suggestions. If the user disagrees, correct it. This does not include committing.
+
+**With approval**, showing the change first:
+
+- every phase change of the cycle (start, close, reopening, verification, release, discard, renumber);
+- the reset on `main`, and any other edit outside phase `developing`;
+- rewriting or restructuring the file beyond recording progress.
 
 This behavior must work even when the skill is not loaded, so `init` proposes the matching always-on rule for `AGENTS.md`, and bridge files (`CLAUDE.md`, `GEMINI.md`) for the agents that do not read it (see `assets/agents-snippet.md`).
 
@@ -138,4 +143,4 @@ This behavior must work even when the skill is not loaded, so `init` proposes th
 3. Report where the project is: what is done, what is in progress, the decisions, the next step, the latest deploy or publication per environment, the **Updated** date (so the user can judge whether the snapshot is current), and any inconsistency found.
    - On `main`, list the open cycles: `idle` describes the stable branch, not the whole project.
    - On a `released` or `discarded` branch, say it is historical and name the active cycles.
-4. If `STATUS.md` is outdated or incomplete against the rule above, propose the update. Do not write it without approval.
+4. If `STATUS.md` is outdated or incomplete against the rule above, propose the update. This mode is read-only: do not write it without approval.

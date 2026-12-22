@@ -112,7 +112,7 @@ The configuration lives in the project's `AGENTS.md`, because some of these rule
 | `## Environments` | Optional. Deploy environments for `RELEASES.md`. Without it, versions are verified without deploys. |
 | `## Project files` | Optional. A directory for the project files instead of the root. |
 | `## Releases log` | Optional. Include it only to turn `RELEASES.md` off. |
-| `## Version cycle` | The pointer to the skill and the always-on rule to propose `STATUS.md` updates after significant changes. |
+| `## Version cycle` | The pointer to the skill and the always-on rule to update `STATUS.md` after significant changes, telling the user each time. |
 | `## Git rules` | Optional, always-on git rules: commit policy, staging, history. Project rules override the skill's defaults. |
 
 ## Usage

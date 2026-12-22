@@ -49,7 +49,9 @@ Do not use `RELEASES.md` in this project.
 
 The version cycle, `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` are managed with the `project-cycle` skill.
 
-After any significant change (a task finished, a decision taken or abandoned, a blocker, a phase change), propose updating `STATUS.md` so that it alone lets someone else continue the cycle. Show the change and apply it only after approval.
+During development, in a version branch, update `STATUS.md` without asking after any significant change (a task finished, a decision the user has taken or abandoned, a blocker), so that it alone lets someone else continue the cycle. Always tell the user that the file has changed and what was added, changed or removed.
+
+Phase changes, resetting `STATUS.md` and any edit to the other project files still need approval: show the change first.
 
 ## Git rules
 

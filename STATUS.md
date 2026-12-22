@@ -17,7 +17,7 @@
 - README with installation per agent; MIT license
 - npx skills installation tested from the branch: Codex and Gemini via .agents/skills, Claude Code via symlink
 - STATUS.md redesigned as the handoff of the cycle: Now, Done, Decisions, Blockers, Next step, Previous
-- Always-on rule to propose STATUS.md updates after significant changes, in AGENTS.md and the snippet
+- Always-on rule to update STATUS.md after significant changes, in AGENTS.md and the snippet
 - Adversarial review completed: 34 findings (1 critical, 25 important, 8 minor), documented in [docs/reviews/2026-12-22-adversarial-review-1.md](docs/reviews/2026-12-22-adversarial-review-1.md)
 - Review 1 corrections applied: 32 of 34 findings fixed, decisions recorded in the review document
 - Review 2, on the RELEASES.md spec, done in two passes and closed: [docs/reviews/2026-12-22-adversarial-review-2.md](docs/reviews/2026-12-22-adversarial-review-2.md)
@@ -37,7 +37,8 @@
 - Install script discarded: npx skills covers every agent
 - STATUS.md is the handoff of the cycle: per branch, accumulates during the cycle, reset on main at release
 - main stays at its initial commit until 1.0.0 is released
-- STATUS update proposals must not depend on the skill being loaded: the rule lives in AGENTS.md
+- During development the agent updates STATUS.md without asking, and always tells the user what changed. Phase changes, the reset and the other project files still need approval
+- STATUS updates must not depend on the skill being loaded: the rule lives in AGENTS.md
 - Phases are idle, developing, closed, verified at <commit>, released, discarded; close is provisional until release
 - Verification replaces deploy for projects without environments, like this one; release checks the verified commit
 - Release writes final dates and `released` status in the branch before the merge, so the tag carries them

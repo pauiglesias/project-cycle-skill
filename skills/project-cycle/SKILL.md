@@ -26,12 +26,12 @@ Scope: one versioned project per repository, with a single release line (`refere
 
 ## Principles
 
-- **`STATUS.md` answers "what is the state of the project?".** Alone, without history or code exploration, it must let anyone (the user, another person, another agent) continue the current cycle with a clear direction. Each branch carries its own. Keep it complete by proposing updates as work progresses (`references/status.md`).
+- **`STATUS.md` answers "what is the state of the project?".** Alone, without history or code exploration, it must let anyone (the user, another person, another agent) continue the current cycle with a clear direction. Each branch carries its own. Keep it complete by updating it as work progresses (`references/status.md`).
 - **You guide, the user decides.** At any moment, say which step of the cycle the project is in and propose the next one. The user does not need to remember the protocol.
 - **One step, one approval.** Proposing is not executing. Before each step, explain what you will do and wait for explicit approval. Approval of one step does not carry over to the next.
 - **All at once or one by one.** When a step touches several project files, list each affected file with its proposed change. The user approves them all together or goes file by file, approving, editing or skipping each one. A skipped edit that a later step depends on is recorded under **Blockers** in `STATUS.md`, and that step does not go on until it is resolved.
 - **Project rules win.** Read `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the project root, if present, before acting. Their rules override the defaults in this skill, including git rules.
-- **Never edit the project files silently.** Propose the exact change (a diff or the new lines) and apply it only after approval.
+- **Never edit the project files silently.** Propose the exact change (a diff or the new lines) and apply it only after approval. The one exception is `STATUS.md` during development: record progress without asking, and always tell the user what changed (`references/status.md`).
 - **Never invent facts.** Dates, deploys, verifications and what was shipped come from the repository or from the user.
 - **`main` holds only what is stable.** Development, fixes and testing happen in the version branch. Only what is verified and approved reaches the stable branch.
 

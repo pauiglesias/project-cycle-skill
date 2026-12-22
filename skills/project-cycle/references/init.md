@@ -19,7 +19,7 @@ Read `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the root. If one is only a poin
 - **Version files:** if missing, detect candidates (step 3).
 - **Stable branch, Environments, Project files:** optional. Propose them only if step 1 or the user's answers need them. Ask whether the project is deployed to environments; if not, versions are verified without deploys.
 - **Releases log:** ask whether the user wants `RELEASES.md`, an optional log of deploys and publications. If not, propose the line "Do not use `RELEASES.md` in this project." and do not create the file.
-- **Version cycle:** the pointer to this skill and the always-on rule to propose `STATUS.md` updates after significant changes.
+- **Version cycle:** the pointer to this skill and the always-on rule to update `STATUS.md` after significant changes.
 - **Git rules:** if missing, offer the snippet's rules as a starting point. They are optional; the user decides.
 
 Propose each missing section with its content filled in.
