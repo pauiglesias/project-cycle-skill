@@ -30,7 +30,7 @@ The spec is still under discussion with the user. Its decisions can be challenge
 
 ### Response format
 
-Finding C1 is already accepted and applied to the spec: review the solution now written there. First, for each of Claude's findings (C1 to C7): **agree**, **partly agree** or **disagree**, with the reason. Try to refute them; do not confirm them out of courtesy.
+Findings C1 and C5 are already accepted by the user and applied to the spec: validate them all the same, reviewing the solution now written there. First, for each of Claude's findings (C1 to C7): **agree**, **partly agree** or **disagree**, with the reason. Try to refute them; do not confirm them out of courtesy.
 
 Then your own findings, from most to least severe. For each one:
 
@@ -43,7 +43,7 @@ If something is a design opinion rather than a failure, label it "design" and ex
 
 ## Claude's opinion
 
-Written on the spec before the correction of C1, so C1 and C2 quote text that is no longer there.
+Written on the spec before the corrections of C1 and C5, so C1, C2 and C5 quote text that is no longer there.
 
 **Verdict:** apply with changes. The direction is right, but C1 to C4 should be settled first.
 
@@ -133,4 +133,5 @@ The `deploy` mode means verification, and may lead to the phase `verified`. A pu
 | Finding | Result |
 |---|---|
 | C1 | Accepted by the user on 2026-12-22, before Codex's review. `none` removed from the spec. The agent asks about an unlogged deploy instead, and writes nothing if there was none. |
-| C2 to C7 | Pending. |
+| C5 | Accepted by the user on 2026-12-22, before Codex's review. The channel is `repository` instead of the host name. |
+| C2, C3, C4, C6, C7 | Pending. |

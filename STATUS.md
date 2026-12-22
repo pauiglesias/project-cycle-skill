@@ -41,12 +41,13 @@
 - Review findings 19 (STATUS freshness) and 34 (context cost) left open on purpose; see the review document
 - Provisional, until the spec is settled: RELEASES.md keeps its name and columns and logs when and where a version became available (deploys and publications), not platform Releases
 - A version released without a deploy gets no row in RELEASES.md: the agent asks at release whether a deploy is missing from the log. A `none` value was discarded, as it could state something false
+- Projects installed from their repository log the publication as `repository`, not `github`, which would read as a GitHub Release. Codex still has to validate this and the previous decision
 
 ## Blockers
 - None
 
 ## Next step
-- Get Codex's review 2, settle the spec (open points: C2 to C7 of that review) and apply it to the skill, then test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
+- Get Codex's review 2, settle the spec (open points: C2, C3, C4, C6 and C7 of that review) and apply it to the skill, then test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project

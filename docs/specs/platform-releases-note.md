@@ -57,15 +57,15 @@ What counts is availability, not the page. If a project distributes its files on
 
 ### Without a registry, the publication is the push
 
-When a project is installed straight from its repository, like this skill, a version becomes available when the stable branch and its tag are pushed. That push is the publication to log, with the host of the repository as the channel. For example:
+When a project is installed straight from its repository, like this skill, a version becomes available when the stable branch and its tag are pushed. That push is the publication to log, with `repository` as the channel. For example:
 
 | Time | Event | Can others install 1.0.0? | Row |
 |---|---|---|---|
 | 18:00 | Merge to `main` and tag `v1.0.0`, locally | No | No |
-| 18:20 | Push of `main` and the tag | Yes | Yes: `github` |
+| 18:20 | Push of `main` and the tag | Yes | Yes: `repository` |
 | 18:30 | GitHub Release page created (optional) | Yes, as before | No |
 
-Here `github` means the repository the version is installed from, as `npm` means the registry. It does not refer to the GitHub Releases feature.
+The value is `repository`, whatever the host. The name of the host, such as `github`, would read as a GitHub Release, the confusion this spec removes.
 
 ## Goals
 
@@ -102,7 +102,7 @@ It is not repeated in `references/releases.md`, which is not among the reference
 
 ### 3. The `Environment` column
 
-The name and the table format do not change. Besides the project's environments, the column accepts, in lowercase, the channel of a publication, such as `npm` or `packagist`, or the repository host, such as `github`, when the project is installed from its repository.
+The name and the table format do not change. Besides the project's environments, the column accepts, in lowercase, the channel of a publication, such as `npm` or `packagist`, or `repository` when the project is installed from its repository.
 
 ```markdown
 | Date | Version | Environment | Ref | Note |
@@ -119,14 +119,14 @@ In `references/cycle.md`, at the end of the `release` mode: after the tag, if th
 
 In `references/releases.md`, define a publication as the moment a version becomes available to others, and add that:
 
-- in a project installed from its repository, it is the push of the stable branch and the tag, logged with the host as the channel once the user confirms it has happened;
+- in a project installed from its repository, it is the push of the stable branch and the tag, logged with `repository` as the channel once the user confirms it has happened;
 - a platform Release page is not logged, unless it is the only place the files are distributed from.
 
 In `references/cycle.md`, step 5, extend "Packages published from the tag" to cover projects installed from their repository.
 
 ## Open questions
 
-- Findings C2 to C7 of [review 2](../reviews/2026-12-22-adversarial-review-2.md), and those Codex adds.
+- Findings C2, C3, C4, C6 and C7 of [review 2](../reviews/2026-12-22-adversarial-review-2.md), and those Codex adds.
 
 ## Alternatives considered
 
