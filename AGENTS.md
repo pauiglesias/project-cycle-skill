@@ -16,6 +16,8 @@ The project version lives in these places. Keep them all in sync when bumping:
 
 The version cycle, `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` are managed with the `project-cycle` skill. Follow `skills/project-cycle/SKILL.md` even when the skill is not installed.
 
+After any significant change (a task finished, a decision taken or abandoned, a blocker, a phase change), propose updating `STATUS.md` so that it alone lets someone else continue the cycle. Show the change and apply it only after approval.
+
 ## Git rules
 
 - Never commit unless the user explicitly asks. Finishing a task is not permission. Do not suggest or ask about committing.

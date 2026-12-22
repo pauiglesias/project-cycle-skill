@@ -15,7 +15,8 @@ Judge every update against this rule. If a newcomer could not continue the work 
 ## Scope
 
 - It describes **the current cycle**, not the whole project. It accumulates during the cycle and is reset when the cycle ends (see "On `main`" below).
-- History before the cycle lives in `CHANGELOG.md`, intention in `ROADMAP.md`, deploys in `RELEASES.md`. Point to them; do not copy them.
+- History before the cycle lives in `CHANGELOG.md`, intention in `ROADMAP.md`, deploys in `RELEASES.md`. Do not copy them.
+- **No contract with `ROADMAP.md`.** A cycle can drift from the plan: unplanned work, blockers, changes of direction. `STATUS.md` records what actually happens in the branch and is never kept in sync with the roadmap. Coherence is required only for closed versions, between `CHANGELOG.md` and the `shipped` lines of `ROADMAP.md` (`changelog.md`).
 - **Lightweight**: one line per item, schematic, grouped when possible. The whole file should be readable in about a minute.
 
 ## Structure
@@ -23,11 +24,10 @@ Judge every update against this rule. If a newcomer could not continue the work 
 ```markdown
 # Status
 
-- **Version:** 1.2.0 (released 2026-12-10)
+- **Version:** 1.3.0 (unreleased)
 - **Phase:** developing
 - **Branch:** 1.3.0-email-digest
 - **From:** main at v1.2.0
-- **Target:** [1.3.0] in ROADMAP.md
 - **Updated:** 2026-12-21
 
 ## Now
@@ -54,7 +54,7 @@ Judge every update against this rule. If a newcomer could not continue the work 
 
 ## Fields
 
-- **Version:** the last released version (the top of `CHANGELOG.md`) and its date. Before the first release, write `0.0.0 (unreleased)`. This field never shows the version in development; that one is in **Target**.
+- **Version:** the version of the current branch, exactly as written in the version files, with its state: `(unreleased)` while the cycle is open, `(released YYYY-MM-DD)` once merged into `main` and tagged. On `main`, the last released version, or `0.0.0 (unreleased)` before the first release. The previous released version is in **From**.
 - **Phase:** one of these values, which map to the cycle in `cycle.md`:
 
   | Phase | Meaning |
@@ -66,7 +66,6 @@ Judge every update against this rule. If a newcomer could not continue the work 
 
 - **Branch:** the open version branch, or `main`.
 - **From:** where this branch was created: `main at vX.Y.Z`, or `main at <short commit>` before the first release. For an alternative attempt, also name the attempt it replaces: `main at v1.2.0, replaces 1.3.0-email-digest`. Written once, at `start`. On `main`, `—`.
-- **Target:** the roadmap version being worked on, or `—`.
 - **Updated:** the date of this snapshot.
 - **Now:** what is in progress at this moment.
 - **Done in this cycle:** what is finished in this branch, from the user's point of view. At `close`, this is the raw material for the `CHANGELOG.md` entry.
@@ -79,7 +78,9 @@ All prose goes in the project language.
 
 ## When to propose updates
 
-The agent proposes updates; it does not wait to be asked. Propose them at natural points, grouping what is pending into one proposal:
+The agent proposes updates whenever there is a significant change; it does not wait to be asked. A change is significant when, without it, `STATUS.md` would no longer let someone else continue the cycle: something finished, decided, abandoned, blocked or unblocked, or a new direction. Typo fixes, small refactors and intermediate steps of a task are not significant.
+
+Propose updates at natural points, grouping what is pending into one proposal:
 
 - at every phase change of the cycle (start, close, deploy, release);
 - when a task is finished: add it to **Done** and refresh **Now** and **Next step**;
@@ -88,6 +89,8 @@ The agent proposes updates; it does not wait to be asked. Propose them at natura
 - when the user is about to stop, switch branch or hand over, if anything is not yet written down.
 
 As always, show the change and apply it only after approval.
+
+This behavior must work even when the skill is not loaded, so `init` proposes the matching always-on rule for `AGENTS.md`/`CLAUDE.md` (see `assets/agents-snippet.md`, "Version cycle").
 
 ## Branches and conflicts
 
@@ -110,25 +113,23 @@ As always, show the change and apply it only after approval.
   - **Phase:** idle
   - **Branch:** main
   - **From:** —
-  - **Target:** [1.4.0] in ROADMAP.md
   - **Updated:** 2026-12-28
 
   ## Last cycle
   - 1.3.0 in branch 1.3.0-email-digest (kept), tag v1.3.0
 
   ## Next step
-  - Start 1.4.0
+  - Start the next version planned in ROADMAP.md
   ```
 
   The detail of the cycle is not lost: it stays in the kept branch and in the tag.
 
 ## Mode `status` (read-only)
 
-1. Read `STATUS.md` first: it is the answer. Then read the top of `CHANGELOG.md`, the nearest non-shipped block of `ROADMAP.md` and the latest rows of `RELEASES.md`, only to complete or cross-check it.
+1. Read `STATUS.md`: it is the answer. Read the latest rows of `RELEASES.md` for the latest deploy per environment. Read `ROADMAP.md` or `CHANGELOG.md` only if the user asks about the plan or the history.
 2. Check consistency with reality, without changing anything:
    - the current branch, read with git following the project's rules: it must match **Branch**;
-   - the version in the version files;
-   - whether the latest changelog version has its roadmap line;
+   - the version in the version files: it must match **Version**;
    - whether `STATUS.md` has uncommitted changes.
 3. Report where the project is: what is done, what is in progress, the decisions, the next step, the latest deploy per environment, and any inconsistency found.
 4. If `STATUS.md` is outdated or incomplete against the rule above, propose the update. Do not write it without approval.

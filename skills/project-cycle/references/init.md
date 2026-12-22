@@ -10,6 +10,7 @@ Read `AGENTS.md` and `CLAUDE.md` at the root. If one is only a pointer to the ot
 - **Version files:** if missing, detect candidates (step 2).
 - **Environments:** optional. Ask which deploy environments exist (for example `staging`, `production`) and propose the section.
 - **Project files:** optional. If absent, the files go at the root. Mention the option only if the user wants them elsewhere, or if the files already exist in another directory.
+- **Version cycle:** the pointer to this skill and the always-on rule to propose `STATUS.md` updates after significant changes.
 - **Git rules:** if missing, offer the snippet's rules as a starting point. They are optional; the user decides.
 
 Propose each missing section with its content filled in.

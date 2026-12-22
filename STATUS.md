@@ -1,14 +1,13 @@
 # Status
 
-- **Version:** 0.0.0 (unreleased)
+- **Version:** 1.0.0 (unreleased)
 - **Phase:** developing
 - **Branch:** 1.0.0-initial-release
 - **From:** main at f83e027 (GitHub initial commit, no release yet)
-- **Target:** [1.0.0] in ROADMAP.md
 - **Updated:** 2026-12-22
 
 ## Now
-- Applying the STATUS handoff model to the skill and to this file (uncommitted)
+- Final review of the whole skill
 
 ## Done in this cycle
 - Skill core: SKILL.md router with principles, configuration and modes
@@ -17,6 +16,8 @@
 - Project files for this repo, with AGENTS.md as source of truth and CLAUDE.md pointing to it
 - README with installation per agent; MIT license
 - npx skills installation tested from the branch: Codex and Gemini via .agents/skills, Claude Code via symlink
+- STATUS.md redesigned as the handoff of the cycle: Now, Done, Decisions, Blockers, Next step, Previous
+- Always-on rule to propose STATUS.md updates after significant changes, in AGENTS.md and the snippet
 
 ## Decisions
 - One skill with modes, in English, portable across agents: frontmatter with only standard fields
@@ -28,6 +29,7 @@
 - Install script discarded: npx skills covers every agent
 - STATUS.md is the handoff of the cycle: per branch, accumulates during the cycle, reset on main at release
 - main stays at its initial commit until 1.0.0 is released
+- STATUS update proposals must not depend on the skill being loaded: the rule lives in AGENTS.md
 
 ## Blockers
 - None

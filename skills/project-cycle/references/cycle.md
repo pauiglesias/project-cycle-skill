@@ -20,7 +20,7 @@ The work exists as an item in `ROADMAP.md` under a target version. A spec in `do
 2. Create the branch `X.Y.Z-slug` from `main` (`references/git.md`).
 3. Bump the version in **every** file listed under "Version files" in the project instructions. Show the list of edits before applying them.
 4. Mark the version `in progress` in `ROADMAP.md`.
-5. Start the branch's `STATUS.md` for the new cycle: phase `developing`, branch, **From** (`main at vX.Y.Z`), target version, **Previous** (why this cycle exists, asking the user if the roadmap and specs do not say it), empty **Done** and **Decisions** (`references/status.md`).
+5. Start the branch's `STATUS.md` for the new cycle: version `X.Y.Z (unreleased)`, phase `developing`, branch, **From** (`main at vX.Y.Z`), **Previous** (why this cycle exists, asking the user if the roadmap and specs do not say it), empty **Done** and **Decisions** (`references/status.md`).
 
 ### 3. Develop and test
 
@@ -53,7 +53,7 @@ Propose the release only after the user confirms that everything is deployed, co
 2. Switch to `main` and merge with `--no-ff`. If `STATUS.md` conflicts, the branch's version wins.
 3. Create the annotated tag `vX.Y.Z` on the merge commit.
 4. If the release date (the merge to `main`) differs from the date written at close, propose fixing it in `CHANGELOG.md` and `ROADMAP.md`. `RELEASES.md` plays no part in this date.
-5. Propose resetting `STATUS.md` on `main` to `idle`: current version `X.Y.Z`, a **Last cycle** pointer to the kept branch and the tag, next step = next `planned` version in the roadmap (`references/status.md`, "On `main`").
+5. Propose resetting `STATUS.md` on `main` to `idle`: current version `X.Y.Z`, a **Last cycle** pointer to the kept branch and the tag, and a next step (`references/status.md`, "On `main`").
 6. Keep the branch.
 
 ## Hotfixes

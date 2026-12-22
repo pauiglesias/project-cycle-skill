@@ -4,7 +4,6 @@
 - **Phase:** idle
 - **Branch:** main
 - **From:** —
-- **Target:** —
 - **Updated:** YYYY-MM-DD
 
 ## Next step

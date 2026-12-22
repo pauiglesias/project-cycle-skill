@@ -10,7 +10,7 @@ The user asks to bring the project files up to date, for example "update the doc
    - the latest tags;
    - the top of each project file.
 2. **Compare it with each file** and list what is outdated or missing:
-   - **`STATUS.md`:** the header fields (version, phase, branch, from, target), and whether **Done**, **Decisions**, **Now** and **Next step** are enough for someone else to continue (`status.md`).
+   - **`STATUS.md`:** the header fields (version, phase, branch, from), and whether **Done**, **Decisions**, **Now** and **Next step** are enough for someone else to continue (`status.md`).
    - **`CHANGELOG.md`:** a released version (a tag on `main`) without its block.
    - **`ROADMAP.md`:** a shipped version not collapsed, a missing `shipped` line, an open branch whose version is not `in progress`.
    - **`RELEASES.md`:** a deploy the user mentions that has no row. You cannot detect deploys; ask.
