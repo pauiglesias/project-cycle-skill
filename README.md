@@ -99,7 +99,8 @@ Ask the agent to set up the project cycle, for example *"set up project-cycle in
 - reads `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`;
 - detects where the version lives (`package.json`, WordPress plugin header, `readme.txt`, `pyproject.toml`…);
 - proposes the missing configuration sections;
-- determines the current state (last release, open cycles) and creates the project files from it.
+- determines the current state (last release, open cycles) and creates the project files from it;
+- checks that git does not ignore the files it created.
 
 The configuration lives in the project's `AGENTS.md`, because some of these rules must be active even when the skill is not loaded. Agents that do not read `AGENTS.md` by default get a bridge file with the single line `@AGENTS.md`: `CLAUDE.md` for Claude Code, `GEMINI.md` for Gemini CLI. See [`skills/project-cycle/assets/agents-snippet.md`](skills/project-cycle/assets/agents-snippet.md):
 

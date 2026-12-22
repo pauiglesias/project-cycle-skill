@@ -23,6 +23,7 @@
 - Review 2, on the RELEASES.md spec, done in two passes and closed: [docs/reviews/2026-12-22-adversarial-review-2.md](docs/reviews/2026-12-22-adversarial-review-2.md)
 - RELEASES.md made optional and extended to publications: spec [docs/specs/platform-releases-note.md](docs/specs/platform-releases-note.md) applied to the skill
 - GEMINI.md bridge added; ROADMAP entries rewritten in the imperative
+- init checks that git does not ignore the files it creates, a problem found while testing the skill on another machine
 
 ## Decisions
 - One skill with modes, in English, portable across agents: frontmatter with only standard fields

@@ -70,6 +70,18 @@ Propose the files as separate items, to approve all at once or one by one.
 
 Seed `ROADMAP.md` with a `shipped` line for each version present in `CHANGELOG.md`, so that the mirror is complete from the start. Mark an open cycle's version `in progress`. Ask the user for the first intentions, or leave `[Unscheduled]` empty.
 
-## 6. Report
+## 6. Check that git does not ignore them
 
-Summarize what was created, what was proposed and not applied, and the next step (usually `plan` or `start`, or the open cycle's next step).
+In a git repository, once the files are written, run `git check-ignore` (`git.md`) on every file created or adapted in this mode: the project files, `AGENTS.md`, the bridge files and `VERSION`. An ignored file never reaches a commit, so it does not travel with its branch or reach the tag, and `git status` does not show it.
+
+If any is ignored, name the file and the rule that ignores it, and let the user choose:
+
+- **change the ignore rule**, proposing the exact edit;
+- **use another directory** for the project files, updating the "Project files" section;
+- **leave it ignored**, if it is on purpose: the file stays only on this machine.
+
+Do not force-add files to get around the rule. If none is ignored, go on without mentioning it.
+
+## 7. Report
+
+Summarize what was created, what was proposed and not applied, any file left ignored by git, and the next step (usually `plan` or `start`, or the open cycle's next step).

@@ -30,7 +30,8 @@ The cycle steps need a few read-only checks. They are used only to decide whethe
 - whether a branch is already merged: `git merge-base --is-ancestor X.Y.Z-slug main`;
 - which version branches are not merged yet: `git branch --no-merged main`;
 - the commit a ref points to: `git rev-parse --short <ref>`;
-- which files changed since the verified commit: `git diff --name-only <commit> HEAD`.
+- which files changed since the verified commit: `git diff --name-only <commit> HEAD`;
+- which files git ignores: `git check-ignore <files>` prints only the ignored ones, and nothing if there are none. For those, `git check-ignore -v <file>` shows the rule and where it is (a `.gitignore`, `.git/info/exclude` or the user's global file).
 
 If the project's rules forbid any of these, ask the user to run them or to confirm the answer.
 
