@@ -8,6 +8,7 @@
 
 ## Now
 - Discussing what RELEASES.md holds and its independence from platform Releases, in the draft spec [docs/specs/platform-releases-note.md](docs/specs/platform-releases-note.md)
+- Review 2, on that spec: Claude's opinion written, Codex's review pending, in [docs/reviews/2026-12-22-adversarial-review-2.md](docs/reviews/2026-12-22-adversarial-review-2.md)
 
 ## Done in this cycle
 - Skill core: SKILL.md router with principles, configuration and modes
@@ -38,13 +39,14 @@
 - Release writes final dates and `released` status in the branch before the merge, so the tag carries them
 - Scope for 1.0.0: one versioned project per repository, single release line
 - Review findings 19 (STATUS freshness) and 34 (context cost) left open on purpose; see the review document
-- RELEASES.md keeps its name and columns and logs when and where a version became available (deploys and publications), not platform Releases; agreed in docs/specs/platform-releases-note.md
+- Provisional, until the spec is settled: RELEASES.md keeps its name and columns and logs when and where a version became available (deploys and publications), not platform Releases
+- A version released without a deploy gets no row in RELEASES.md: the agent asks at release whether a deploy is missing from the log. A `none` value was discarded, as it could state something false
 
 ## Blockers
 - None
 
 ## Next step
-- Apply docs/specs/platform-releases-note.md to the skill, then test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
+- Get Codex's review 2, settle the spec (open points: C2 to C7 of that review) and apply it to the skill, then test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project
