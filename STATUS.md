@@ -38,12 +38,13 @@
 - Release writes final dates and `released` status in the branch before the merge, so the tag carries them
 - Scope for 1.0.0: one versioned project per repository, single release line
 - Review findings 19 (STATUS freshness) and 34 (context cost) left open on purpose; see the review document
+- RELEASES.md keeps its name and columns and logs when and where a version became available (deploys and publications), not platform Releases; agreed in docs/specs/platform-releases-note.md
 
 ## Blockers
 - None
 
 ## Next step
-- Settle the spec's open questions and apply it, then test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
+- Apply docs/specs/platform-releases-note.md to the skill, then test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project

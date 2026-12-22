@@ -1,6 +1,6 @@
 # Clarify what RELEASES.md holds, and that it is not platform Releases
 
-Branch `1.0.0-initial-release` · 2026-12-22 · **Status:** draft, for discussion
+Branch `1.0.0-initial-release` · 2026-12-22 · **Status:** agreed, not applied yet
 
 **Created by:** Claude Code (Opus 5.6)
 
@@ -51,6 +51,24 @@ Projects without environments do not use `none`: they only log publications.
 
 It also holds publication channels and `none`. `Target` would be slightly more accurate, but `Environment` is more familiar and matches the "Environments" section of the project instructions.
 
+### "Release" is a concept, not a platform record
+
+`RELEASES.md` answers "when and where did this version become available?". It does not mirror the releases registered in GitHub or any other platform. A platform Release page announces a version that is already available, so it gets no row and needs no note.
+
+What counts is availability, not the page. If a project distributes its files only as attachments of a platform Release, such as an installer, that is the moment the version becomes available, and it is logged as any other publication.
+
+### Without a registry, the publication is the push
+
+When a project is installed straight from its repository, like this skill, a version becomes available when the stable branch and its tag are pushed. That push is the publication to log, with the host of the repository as the channel. For example:
+
+| Time | Event | Can others install 1.0.0? | Row |
+|---|---|---|---|
+| 18:00 | Merge to `main` and tag `v1.0.0`, locally | No | No |
+| 18:20 | Push of `main` and the tag | Yes | Yes: `github` |
+| 18:30 | GitHub Release page created (optional) | Yes, as before | No |
+
+Here `github` means the repository the version is installed from, as `npm` means the registry. It does not refer to the GitHub Releases feature.
+
 ## Goals
 
 - Treat deploys and publications as equals in the description and rules of `RELEASES.md`.
@@ -88,7 +106,7 @@ It is not repeated in `references/releases.md`, which is not among the reference
 
 The name and the table format do not change. Besides the project's environments, the column accepts, in lowercase:
 
-- the channel of a publication, such as `npm`, `packagist` or `github`;
+- the channel of a publication, such as `npm` or `packagist`, or the repository host, such as `github`, when the project is installed from its repository;
 - `none`, for a version released without a deploy.
 
 ```markdown
@@ -105,15 +123,18 @@ In `references/cycle.md`, at the end of the `release` mode: after the tag, if th
 
 In `references/releases.md`, explain `none` in the `Environment` column and add the rule. "Only what has happened" still holds: the row records a release that happened without a deploy.
 
+### 5. Publications without a registry
+
+In `references/releases.md`, define a publication as the moment a version becomes available to others, and add that:
+
+- in a project installed from its repository, it is the push of the stable branch and the tag, logged with the host as the channel once the user confirms it has happened;
+- a platform Release page is not logged, unless it is the only place the files are distributed from.
+
+In `references/cycle.md`, step 5, extend "Packages published from the tag" to cover projects installed from their repository.
+
 ## Open questions
 
-### 1. What counts as a publication when there is no registry?
-
-This skill is installed from its GitHub repository, so a version becomes available when the stable branch and the tag are pushed. Is that push the publication to log, with `github` as the channel?
-
-### 2. Is a platform Release a row of its own?
-
-Since the file covers publications, it can be one. If the push of question 1 is already logged, a GitHub Release of the same version may be a second row or only a note.
+None.
 
 ## Alternatives considered
 
@@ -121,7 +142,7 @@ Since the file covers publications, it can be one. If the push of question 1 is 
 - **Rename to `DEPLOYS.md`.** Rejected: it leaves out publications, and so every project without environments.
 - **Rename to `DELIVERIES.md`.** Rejected: it covers both, but is less familiar and adds nothing over `RELEASES.md`.
 - **Two files, one for deploys and one for publications.** Not proposed: a fifth project file for a distinction that `Environment` already makes.
-- **Say the file and platform Releases are "unrelated".** Too strong, since a platform Release may be logged as a publication. "Independent" is accurate.
+- **Say the file and platform Releases are "unrelated".** Less precise: both concern the same versions and tags. "Independent" says what matters, that neither creates nor updates the other.
 
 ## Acceptance criteria
 
@@ -130,5 +151,6 @@ Since the file covers publications, it can be one. If the push of question 1 is 
 - `SKILL.md` and `README.md` each contain the independence note once, and no other file repeats it.
 - No file of the skill describes `RELEASES.md` as holding only deploys.
 - In a project without environments, an agent following the skill can log a publication without treating it as an exception.
+- In a project installed from its repository, the push of the stable branch and the tag is logged as a publication. A platform Release page of the same version adds no row.
 - Asked to release a version, the agent does not create a platform Release or offer it as a step of the cycle.
 - Asked explicitly to publish a platform Release, the agent may do so, following the project's rules.
