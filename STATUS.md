@@ -26,6 +26,7 @@
 - init checks that git does not ignore the files it creates, a problem found while testing the skill on another machine
 - init and sync warn about project rules that conflict with the skill or come from an older version of it; the other modes warn only when a rule affects the current step
 - Always-on rules to propose closing the version when its work seems finished, and to propose roadmap entries for work the user leaves for later, in AGENTS.md and the snippet
+- Changes the user asks for in ROADMAP or CHANGELOG are applied without confirmation, in the skill, AGENTS.md and the snippet
 - Technical debt: `debt:` mark in the roadmap and in STATUS, reviewed at close and mentioned in the changelog when solved
 
 ## Decisions
@@ -41,7 +42,8 @@
 - Install script discarded: npx skills covers every agent
 - STATUS.md is the handoff of the cycle: per branch, accumulates during the cycle, reset on main at release
 - main stays at its initial commit until 1.0.0 is released
-- During development the agent updates STATUS.md without asking, and always tells the user what changed. Phase changes, the reset and the other project files still need approval
+- During development the agent updates STATUS.md without asking, and always tells the user what changed. Phase changes, the reset and the other project files still need approval, except the next point
+- A change to ROADMAP or CHANGELOG that the user asks for is applied directly and shown afterwards: the request is the approval. The agent proposes first only if asked for its opinion or if the request is ambiguous. Its own proposals and the steps of the cycle still need approval
 - Next step in STATUS.md may be a suggestion of the agent, marked `(proposed)` until the user accepts it. The skill sets the steps of the cycle, not the order of the tasks within developing
 - Marks (postponed, discarded, note, debt, proposed) are keywords: never translated, only the text after them
 - STATUS updates must not depend on the skill being loaded: the rule lives in AGENTS.md

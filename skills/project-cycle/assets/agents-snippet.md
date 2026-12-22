@@ -51,7 +51,9 @@ The version cycle, `STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` and `RELEASES.md` a
 
 During development, in a version branch, update `STATUS.md` without asking after any significant change (a task finished, a decision the user has taken or abandoned, a blocker), so that it alone lets someone else continue the cycle. Always tell the user that the file has changed and what was added, changed or removed. If **Next step** is your own suggestion, mark it `(proposed)`.
 
-Phase changes, resetting `STATUS.md` and any edit to the other project files still need approval: show the change first.
+When the user asks for a change to `ROADMAP.md` or `CHANGELOG.md`, apply it without asking for confirmation and show the resulting lines. Propose it first only if the user asks for your opinion or the request is ambiguous.
+
+Phase changes, resetting `STATUS.md`, the steps of the cycle and any other edit to the project files still need approval: show the change first.
 
 When the work planned for the version seems finished and tested, propose closing it with the skill, which writes the changelog.
 

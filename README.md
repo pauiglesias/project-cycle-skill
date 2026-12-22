@@ -1,6 +1,6 @@
 # project-cycle-skill
 
-An [Agent Skill](https://agentskills.io) that guides an AI coding agent through a project's version cycle, step by step and always with your approval. It also keeps three project files that describe the project in time, plus an optional log of deploys and publications.
+An [Agent Skill](https://agentskills.io) that guides an AI coding agent through a project's version cycle, step by step and with your approval. It also keeps three project files that describe the project in time, plus an optional log of deploys and publications.
 
 It works with any agent that supports `SKILL.md` skills: Claude Code, Codex CLI, Gemini CLI and others.
 
@@ -42,7 +42,7 @@ When a version ships, its roadmap block keeps all its entries: only its state ch
 
 There are also `init` (set up a project), `status` (read-only report), `hotfix`, `renumber` and `sync` (review every file against reality) modes. Prereleases (`-rc.N`) are tagged on the version branch and never reach `main`.
 
-The agent proposes each step and waits for your approval. When a step touches several files, you approve them all at once or one by one. The skill never commits or pushes on its own.
+The agent proposes each step and waits for your approval. Changes you ask for in the roadmap or the changelog are applied directly, and you are shown the result. When a step touches several files, you approve them all at once or one by one. The skill never commits or pushes on its own.
 
 ## Installation
 
@@ -112,7 +112,7 @@ The configuration lives in the project's `AGENTS.md`, because some of these rule
 | `## Environments` | Optional. Deploy environments for `RELEASES.md`. Without it, versions are verified without deploys. |
 | `## Project files` | Optional. A directory for the project files instead of the root. |
 | `## Releases log` | Optional. Include it only to turn `RELEASES.md` off. |
-| `## Version cycle` | The pointer to the skill and the always-on rule to update `STATUS.md` after significant changes, telling the user each time, to propose closing the version when its work is finished, and to propose roadmap entries for work the user leaves for later. |
+| `## Version cycle` | The pointer to the skill and the always-on rule to update `STATUS.md` after significant changes, telling the user each time, to apply the roadmap and changelog changes the user asks for without confirmation, to propose closing the version when its work is finished, and to propose roadmap entries for work the user leaves for later. |
 | `## Git rules` | Optional, always-on git rules: commit policy, staging, history. Project rules override the skill's defaults. |
 
 ## Usage

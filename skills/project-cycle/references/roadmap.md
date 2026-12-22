@@ -72,7 +72,7 @@ These go at the end of an entry, after ` - `. They are optional and can be added
 
 Debt is an entry like any other, with the `debt:` mark. It normally starts in `[Unscheduled]` and is scheduled into a version like the rest.
 
-- **Who proposes it:** the user or the agent. The agent proposes it when it takes a shortcut itself, or when it finds existing debt that affects the task at hand. It does not go looking for more. As always, it is written after approval.
+- **Who proposes it:** the user or the agent. The agent proposes it when it takes a shortcut itself, or when it finds existing debt that affects the task at hand. It does not go looking for more. As it is a proposal, it is written after approval, unless the user asked for it.
 - **Only with a concrete cost.** If nobody can say what it causes, it is not debt: do not add it.
 - **When it is solved**, the changelog says so (`changelog.md`). The roadmap entry is not removed or changed. If it was solved while still in `[Unscheduled]`, the user may want a `note: solved in X.Y.Z`, so that it does not look pending: offer it once, it is optional.
 - **"What technical debt do we have?"**: list the `debt:` entries that are still pending, leaving out the discarded ones and those the changelog says were solved.
@@ -94,4 +94,4 @@ Do not add entries for work that was done without being planned. A version that 
 - **Shipped blocks are history.** Never add, schedule or retarget entries into a `shipped` block. Adding marks to its entries is fine.
 - **Link a spec:** use ` - spec: <path>`. A spec can exist without a roadmap entry; it becomes intent only when it is added here.
 
-Always show the resulting lines before applying them.
+When the user asks for one of these operations, apply it without asking for confirmation and show the resulting lines. If the user asks for your opinion, or the change is your own proposal, show the lines first and wait for approval.
