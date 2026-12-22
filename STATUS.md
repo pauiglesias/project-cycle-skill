@@ -7,7 +7,7 @@
 - **Updated:** 2026-12-22
 
 ## Now
-- Nothing in progress: review 1 corrections applied
+- Discussing what RELEASES.md holds and its independence from platform Releases, in the draft spec [docs/specs/platform-releases-note.md](docs/specs/platform-releases-note.md)
 
 ## Done in this cycle
 - Skill core: SKILL.md router with principles, configuration and modes
@@ -43,7 +43,7 @@
 - None
 
 ## Next step
-- Test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
+- Settle the spec's open questions and apply it, then test the skill on a real project (init on a WordPress plugin, for example), then measure context cost (finding 34)
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project

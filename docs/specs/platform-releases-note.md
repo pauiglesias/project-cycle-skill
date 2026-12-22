@@ -24,9 +24,32 @@ The second case matters more: publishing is visible to other people and may noti
 
 `RELEASES.md` accepts both, but `SKILL.md` calls it a "deploy log", its template says "Every manual deploy of this project", and `references/releases.md` says it "may stay empty" without environments. Libraries, packages and skills, like this one, have no deploys, only publications. For them the file looks like it does not apply.
 
-## Decision
+## Decisions
 
-**Keep the name `RELEASES.md`.** It is the name that covers both deploys and publications. `DEPLOYS.md` would never have a row in a project like this one.
+### Keep the name `RELEASES.md`
+
+It is the name that covers both deploys and publications. `DEPLOYS.md` would never have a row in a project like this one.
+
+### Do not add a column about deploys
+
+The table keeps its five columns. Two meanings were considered for a yes/no column (`Deploy`, `Deployment`, `Deployed`), and both add complexity for little information:
+
+- **Whether the row is a deploy or a publication.** `Environment` already tells: `production` is a deploy, `npm` is a publication. A `Type` column (`deploy` / `publication`) has the same redundancy.
+- **Whether the version was ever deployed**, since some intermediate versions are not. This is useful, but `Environment` can say it with the value `none` (next decision).
+
+Reopen this only if real use shows a need that `Environment` and `Note` cannot cover.
+
+### Log versions released without a deploy, with `none`
+
+In projects with environments, a version released without any row gets one with `none` as its environment. Otherwise it cannot be told apart from a version whose deploy nobody logged.
+
+`none` means "not deployed when it was released", not "never". If the version is deployed later, that deploy gets its own row and the `none` row stays, since past rows are never edited.
+
+Projects without environments do not use `none`: they only log publications.
+
+### Keep the column name `Environment`
+
+It also holds publication channels and `none`. `Target` would be slightly more accurate, but `Environment` is more familiar and matches the "Environments" section of the project instructions.
 
 ## Goals
 
@@ -37,7 +60,7 @@ The second case matters more: publishing is visible to other people and may noti
 ## Non-goals
 
 - Adding support for creating platform Releases.
-- Changing the steps of the `release` mode.
+- Changing the steps of the `release` mode, apart from proposing the `none` row at the end.
 - Making the file a list of versions: that is `CHANGELOG.md`.
 
 ## Proposal
@@ -63,56 +86,47 @@ It is not repeated in `references/releases.md`, which is not among the reference
 
 ### 3. The `Environment` column
 
-A publication has no environment. Allow the column to hold the channel instead, such as `npm`, `packagist` or `github`, in lowercase. The table format does not change:
+The name and the table format do not change. Besides the project's environments, the column accepts, in lowercase:
+
+- the channel of a publication, such as `npm`, `packagist` or `github`;
+- `none`, for a version released without a deploy.
 
 ```markdown
 | Date | Version | Environment | Ref | Note |
 |---|---|---|---|---|
 | 2026-12-10 19:05 +01:00 | 1.2.0 | npm | v1.2.0 | |
-| 2026-12-10 18:42 +01:00 | 1.2.0 | production | 1.2.0-csv-export@a1b2c3d | |
+| 2026-12-10 18:42 +01:00 | 1.2.0 | production | 1.2.0-csv-export@a1b2c3d | includes 1.1.0 |
+| 2026-12-03 09:30 +01:00 | 1.1.0 | none | v1.1.0 | |
 ```
+
+### 4. The `none` row
+
+In `references/cycle.md`, at the end of the `release` mode: after the tag, if the project has environments and the version has no row in `RELEASES.md`, propose one with `none`, the tag as its ref and the time of the release. It is a separate item, next to the reset of `STATUS.md` on the stable branch.
+
+In `references/releases.md`, explain `none` in the `Environment` column and add the rule. "Only what has happened" still holds: the row records a release that happened without a deploy.
 
 ## Open questions
 
-### 1. Is a `Deploy` column needed, with just yes or no?
-
-It would say whether each row is a deploy (`yes`) or a publication (`no`).
-
-- **For:** the kind of row is explicit, without knowing the project's environments, and easy to filter.
-- **Against:** it mostly repeats `Environment`: `production` is a deploy, `npm` is a publication. In most projects every row would have the same value. `no` does not say what the row is. It is one more value to fill in, and it can contradict `Environment`.
-
-| Option | Result |
-|---|---|
-| A. No new column | `Environment` tells them apart. Simplest |
-| B. `Deploy`: `yes` / `no` | Explicit, but `no` needs explaining |
-| C. `Type`: `deploy` / `publication` | Explicit and self-explanatory, with the same redundancy |
-
-**Suggested:** A. If real use shows rows that `Environment` leaves unclear, C rather than B.
-
-If a column is added, do it before `1.0.0`: past rows are never edited, so a later change needs an exception to that rule.
-
-### 2. Should `Environment` be renamed?
-
-If it also holds channels, `Target` would be more accurate. `Environment` is more familiar and matches the "Environments" section of the project instructions.
-
-### 3. What counts as a publication when there is no registry?
+### 1. What counts as a publication when there is no registry?
 
 This skill is installed from its GitHub repository, so a version becomes available when the stable branch and the tag are pushed. Is that push the publication to log, with `github` as the channel?
 
-### 4. Is a platform Release a row of its own?
+### 2. Is a platform Release a row of its own?
 
-With the decision above it can be one. If the push of question 3 is already logged, a GitHub Release of the same version may be a second row or only a note.
+Since the file covers publications, it can be one. If the push of question 1 is already logged, a GitHub Release of the same version may be a second row or only a note.
 
 ## Alternatives considered
 
 - **Do nothing.** No cost, but both problems remain.
 - **Rename to `DEPLOYS.md`.** Rejected: it leaves out publications, and so every project without environments.
 - **Rename to `DELIVERIES.md`.** Rejected: it covers both, but is less familiar and adds nothing over `RELEASES.md`.
-- **Two files, one for deploys and one for publications.** Not proposed: a fifth project file for a distinction that one column can make.
+- **Two files, one for deploys and one for publications.** Not proposed: a fifth project file for a distinction that `Environment` already makes.
 - **Say the file and platform Releases are "unrelated".** Too strong, since a platform Release may be logged as a publication. "Independent" is accurate.
 
 ## Acceptance criteria
 
+- The table of `RELEASES.md` has no column about deploys, and `Environment` keeps its name.
+- In a project with environments, releasing a version that has no row leads the agent to propose one with `none`. If it already has a row, or the project has no environments, it does not.
 - `SKILL.md` and `README.md` each contain the independence note once, and no other file repeats it.
 - No file of the skill describes `RELEASES.md` as holding only deploys.
 - In a project without environments, an agent following the skill can log a publication without treating it as an exception.
