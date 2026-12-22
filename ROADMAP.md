@@ -16,10 +16,14 @@ What was actually shipped is in [CHANGELOG.md](CHANGELOG.md).
 - Apply the corrections from adversarial review 1 - spec: docs/reviews/2026-12-22-adversarial-review-1.md
 - Review the skill and test it on a real project
 
+## [1.1.0] - planned
+### Add
+- Show a short summary of STATUS.md (version, phase, now, next step) when a Claude Code session starts, with an optional hook
+
 ## [Unscheduled]
 - Package as a Claude Code plugin
 - Add evals for mode triggering
 - Provide an example project with the four files filled in
 - Support monorepos with independently versioned projects (tag namespaces per project)
 - Support maintenance of older release lines
-- Show a short summary of STATUS.md (version, phase, now, next step) when a Claude Code session starts, with an optional hook
+- Show a short summary of STATUS.md (version, phase, now, next step) when a Claude Code session starts, with an optional hook - postponed → 1.1.0
