@@ -19,7 +19,7 @@ The steps from an intention in the roadmap to a tagged release on the stable bra
 
 ### 1. Intention (mode `plan`)
 
-The work exists as an item in `ROADMAP.md` under a target version. A spec in `docs/spec/` may describe it, but a spec alone commits nothing. The target version lives only in the roadmap.
+The work exists as an item in `ROADMAP.md` under a target version. A spec in `docs/specs/` may describe it, but a spec alone commits nothing. The target version lives only in the roadmap.
 
 ### 2. Start (mode `start`)
 

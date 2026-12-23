@@ -22,7 +22,7 @@ ROADMAP.md     ↓ future   (top = nearest, going down = further away)
 
 ## [1.3.0] - in progress
 ### Add
-- Email digest - spec: docs/spec/email-digest.md
+- Email digest - spec: docs/specs/email-digest.md
 ### Fix
 - Slow dashboard query
 
