@@ -15,6 +15,8 @@ What was actually shipped is in [CHANGELOG.md](CHANGELOG.md).
 - Add the MIT license and the SKILL.md `license` field
 - Apply the corrections from adversarial review 1 - spec: docs/reviews/2026-12-22-adversarial-review-1.md
 - Review the skill and test it on a real project
+### Change
+- Improve the README, the first thing users will see
 
 ## [1.1.0] - planned
 ### Add

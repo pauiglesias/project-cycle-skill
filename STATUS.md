@@ -4,7 +4,7 @@
 - **Phase:** developing
 - **Branch:** 1.0.0-initial-release
 - **From:** main at f83e027 (GitHub initial commit, no release yet)
-- **Updated:** 2026-12-22
+- **Updated:** 2026-12-23
 
 ## Now
 - Trying the skill in real use on another machine, installed from GitHub: the problems found there are fixed here. It is not yet the formal test planned in [docs/specs/real-project-test.md](docs/specs/real-project-test.md)
@@ -64,6 +64,7 @@
 ## Next step
 - On the other machine, update the skill, open a new session and ask to sync the project files: it should detect the outdated "Version cycle" and "Language" sections of AGENTS.md (proposed)
 - Choose the existing project (ideally a WordPress plugin), link the skill, clone the project and run test 1 of the spec; then test 2, on a new project. Context cost (finding 34 of review 1) is measured there
+- Improve the README before closing 1.0.0: it is the first thing users will see
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project
