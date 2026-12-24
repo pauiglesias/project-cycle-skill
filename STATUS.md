@@ -4,7 +4,7 @@
 - **Phase:** developing
 - **Branch:** 1.0.0-initial-release
 - **From:** main at f83e027 (GitHub initial commit, no release yet)
-- **Updated:** 2026-12-23
+- **Updated:** 2026-12-24
 
 ## Now
 - Trying the skill in real use on another machine, installed from GitHub: the problems found there are fixed here. It is not yet the formal test planned in [docs/specs/real-project-test.md](docs/specs/real-project-test.md)
@@ -28,8 +28,10 @@
 - Always-on rules to propose closing the version when its work seems finished, and to propose roadmap entries for work the user leaves for later, in AGENTS.md and the snippet
 - Changes the user asks for in ROADMAP or CHANGELOG are applied without confirmation, in the skill, AGENTS.md and the snippet
 - Technical debt: `debt:` mark in the roadmap and in STATUS, reviewed at close and mentioned in the changelog when solved
+- README rewritten as a landing page: hook, example, quick start, why, cycle and FAQ. The detail moved to [docs/installation.md](docs/installation.md) and [docs/configuration.md](docs/configuration.md)
 
 ## Decisions
+- The README sells and orients, the detail lives in `docs/`. It starts with a text example; a recorded demo (GIF) waits for a real session from the tests
 - One skill with modes, in English, portable across agents: frontmatter with only standard fields
 - Project files: CHANGELOG (past), STATUS (present) and ROADMAP (future) are the core; RELEASES (deploys and publications) is an optional, simple log
 - The skill is a guide: as simple as possible and tolerant to mistakes. No rules for rare cases
@@ -64,7 +66,6 @@
 ## Next step
 - On the other machine, update the skill, open a new session and ask to sync the project files: it should detect the outdated "Version cycle" and "Language" sections of AGENTS.md (proposed)
 - Choose the existing project (ideally a WordPress plugin), link the skill, clone the project and run test 1 of the spec; then test 2, on a new project. Context cost (finding 34 of review 1) is measured there
-- Improve the README before closing 1.0.0: it is the first thing users will see
 
 ## Previous
 - The version cycle lived as a CLAUDE.md template with docs in docs/claude/ (status, changelog, version cycle, git), copied into each project
